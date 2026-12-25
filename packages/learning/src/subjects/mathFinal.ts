@@ -179,7 +179,7 @@ const addStrategies2 = keyedSkill({
     if (L === 1) {
       const q = b - p
       const sum = a + b
-      const prompt = { text: `Break ${b} into ${p} and ${q}. Add them one at a time.`, svg: boxRowSVG([`${a}`, `+ ${p}`, `+ ${q}`, '= ?'], `${a} plus ${p} plus ${q}`) }
+      const prompt = { text: `Break ${b} into ${p} and ${q}. Add them one at a time.`, say: `${a} plus ${b}. Break ${b} into ${p} and ${q}. Add them one at a time.`, svg: boxRowSVG([`${a}`, `+ ${p}`, `+ ${q}`, '= ?'], `${a} plus ${p} plus ${q}`) }
       return numeric(key, prompt, sum, [sum - 1, sum + 1, a + p, a + 10])
     }
     if (L === 2 || L === 3) {
@@ -246,7 +246,7 @@ const subStrategies2 = keyedSkill({
     if (L === 1) {
       const q = b - p
       const diff = a - b
-      const prompt = { text: `Break ${b} into ${p} and ${q}. Take them away one at a time.`, svg: boxRowSVG([`${a}`, `- ${p}`, `- ${q}`, '= ?'], `${a} minus ${p} minus ${q}`) }
+      const prompt = { text: `Break ${b} into ${p} and ${q}. Take them away one at a time.`, say: `${a} take away ${b}. Break ${b} into ${p} and ${q}. Take them away one at a time.`, svg: boxRowSVG([`${a}`, `- ${p}`, `- ${q}`, '= ?'], `${a} minus ${p} minus ${q}`) }
       return numeric(key, prompt, diff, [diff - 1, diff + 1, a - p, a - 10])
     }
     if (L === 2) {
@@ -315,7 +315,7 @@ const addStrategies3 = keyedSkill({
     const sum = a + b
     if (L === 1) {
       const q = b - x
-      const prompt = { text: `Break ${b} into ${x} and ${q}. Add them one at a time.`, svg: boxRowSVG([`${a}`, `+ ${x}`, `+ ${q}`, '= ?'], `${a} plus ${x} plus ${q}`) }
+      const prompt = { text: `Break ${b} into ${x} and ${q}. Add them one at a time.`, say: `${a} plus ${b}. Break ${b} into ${x} and ${q}. Add them one at a time.`, svg: boxRowSVG([`${a}`, `+ ${x}`, `+ ${q}`, '= ?'], `${a} plus ${x} plus ${q}`) }
       return numeric(key, prompt, sum, [sum - 1, sum + 1, a + x, sum + 10])
     }
     if (L === 2) {
@@ -377,7 +377,7 @@ const subStrategies3 = keyedSkill({
     const diff = a - b
     if (L === 1) {
       const q = b - x
-      const prompt = { text: `Break ${b} into ${x} and ${q}. Take them away one at a time.`, svg: boxRowSVG([`${a}`, `- ${x}`, `- ${q}`, '= ?'], `${a} minus ${x} minus ${q}`) }
+      const prompt = { text: `Break ${b} into ${x} and ${q}. Take them away one at a time.`, say: `${a} take away ${b}. Break ${b} into ${x} and ${q}. Take them away one at a time.`, svg: boxRowSVG([`${a}`, `- ${x}`, `- ${q}`, '= ?'], `${a} minus ${x} minus ${q}`) }
       return numeric(key, prompt, diff, [diff - 1, diff + 1, a - x, diff + 10])
     }
     if (L === 2) {

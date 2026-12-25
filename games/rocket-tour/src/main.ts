@@ -1,10 +1,10 @@
 import {
-  Game, THREE, answerSign, burst, confetti, currentPlayer, ease, isMuted, music, setMuted, sfx, storage, rand,
+  Game, THREE, answerSign, burst, confetti, currentPlayer, ease, isMuted, music, setMuted, sfx, storage, randInt,
   type AnswerSign, type Entity,
 } from '@arcade/engine'
 import { planetModel, rocketModel, starPickup, sunModel, PLANET_COLOR, PLANET_SIZE, type PlanetName } from '@arcade/assets'
 import { QUICK_DUST, quickSeconds, startingChoices, styleFor } from './difficulty'
-import { PLANETS, PLANET_CARDS, PLANET_MNEMONIC, lessonFor, peekLearner, practiceGrade, speak, startPractice, teachCard, type Moment, type Question } from '@arcade/learning'
+import { PLANETS, PLANET_CARDS, PLANET_MNEMONIC, lessonFor, peekLearner, practiceGrade, speak, startPractice, canSpeak, teachCard, type Moment, type Question } from '@arcade/learning'
 
 // ------------------------------------------------------------------
 //  🚀 Rocket Tour
@@ -21,6 +21,7 @@ const ROCKET_COLORS = ['#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7', '#
 const LANE_COLORS = ['#e4572e', '#17a398', '#9775fa']
 const LANES = [-6, 0, 6]
 const GAP = 150 // distance between planets
+const WAIT_AT = 14 // how far before the answer bubbles the rocket stops and waits for a pick
 // Warp speed! Add ?warp=2 to the address to fly faster.
 const WARP = Math.max(1, Math.min(5, Number(new URLSearchParams(location.search).get('warp')) || 1))
 const planetZ = (k: number) => -(k + 1) * GAP
@@ -266,7 +267,7 @@ function tour(game: Game) {
   const pickups: Entity[] = []
   function fillLeg(from: number, to: number) {
     for (let z = from; z > to; z -= 14) {
-      const x = LANES[rand(0, 2)]!
+      const x = LANES[randInt(0, 2)]!
       if (Math.random() < 0.7) {
         const s = game.add(starPickup({ color: '#ffe066' })).at(x, 0, z)
         s.object.scale.setScalar(0.8)
@@ -309,9 +310,12 @@ function tour(game: Game) {
       bubbles[wrongLane]!.entity.destroy()
     }
     banner = ui('question')
-    banner.innerHTML = `<span class="q">${esc(q.text)}</span><button class="say" aria-label="Hear it">🔊</button>
-      <div class="hint">Tap an answer to blast off! (or steer ⬅ ➡ and press ⬆)</div>`
-    banner.querySelector<HTMLButtonElement>('.say')!.onclick = () => speak(questionSpeech())
+    const picture = q.prompt.emoji ? `<span class="pic">${esc(q.prompt.emoji)}</span> ` : ''
+    banner.innerHTML = `${picture}<span class="q">${esc(q.text)}</span><button class="say" aria-label="Hear it">🔊</button>
+      <div class="hint">Pick an answer to blast off! (or steer ⬅ ➡ and press ⬆)</div>`
+    const hear = banner.querySelector<HTMLButtonElement>('.say')!
+    hear.hidden = !canSpeak(questionSpeech())
+    hear.onclick = () => speak(questionSpeech())
     laneButtons = ui('lanes')
     laneButtons.innerHTML = options.map((o, i) => `<button data-i="${i}" style="--c:${LANE_COLORS[i]}">${esc(o)}</button>`).join('')
     laneButtons.onclick = (ev) => {
@@ -479,7 +483,7 @@ function tour(game: Game) {
       <div class="sub">✨ ${stardust} stardust${best ? ' — a new record!' : ''} · Tours finished: ${tours}</div>
       <div class="order">${PLANETS.map((n, i) => `<span style="--c:${colorFor(n)}">${i + 1}. ${n}</span>`).join('')}</div>
       <div class="mnemonic">Remember the order: “${PLANET_MNEMONIC}”</div>
-      ${grew.length ? `<div class="sub">📈 Now learning: ${grew.map(esc).join(' · ')}</div>` : ''}
+      ${grew.length ? `<div class="sub">📈 Now learning: ${grew.slice(0, 3).map(esc).join(' · ')}</div>` : ''}
       <div class="row"><button class="btn go" data-act="again">🚀 Tour again</button><button class="btn" data-act="explore">🔭 Explore</button><button class="btn" data-act="menu">Menu</button></div>
     </div>`
     screen.onclick = (ev) => {
@@ -512,7 +516,11 @@ function tour(game: Game) {
       const nearGate = phase === 'gate' && rocket.position.z - gateZ(k) < 70
       const target = blasting ? 45 : nearGate ? 5 : 14
       speed += (target * WARP - speed) * (1 - Math.exp(-(blasting ? 4 : 2) * dt))
+      const before = rocket.position.z
       rocket.position.z -= speed * dt
+      // No pick yet? Wait in front of the bubbles, so slow readers never drift into an answer they didn't choose.
+      const waitZ = gateZ(k) + WAIT_AT
+      if (phase === 'gate' && !blasting && rocket.position.z < waitZ) rocket.position.z = Math.min(before, waitZ)
       if (phase === 'cruise' && rocket.position.z < gateZ(k) + 95) openGate()
       if (phase === 'gate' && rocket.position.z <= gateZ(k)) passGate()
     }

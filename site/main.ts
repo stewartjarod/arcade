@@ -88,7 +88,7 @@ function renderCards() {
 }
 
 renderCards()
-mountPlayers(document.getElementById('who')!, renderCards)
+mountPlayers(document.getElementById('who')!, document.getElementById('progress')!, renderCards)
 mountKidMode(document.getElementById('kidmode') as HTMLButtonElement)
 
 // Grown-up switch for full screen, so kids can't tap the browser's back button or tabs.

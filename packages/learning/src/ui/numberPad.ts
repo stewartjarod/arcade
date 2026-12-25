@@ -1,5 +1,6 @@
 import { sfx } from '@arcade/engine'
 import type { Prompt } from '../core/types'
+import { bigScreenCSS } from './bigScreen'
 import { renderPrompt } from './prompt'
 
 /**
@@ -32,7 +33,7 @@ export function numberPad(): NumberPad {
 const CSS = `
 .num-pad { --pad-accent: #ffc93c; --pad-ink: #2a2150; --pad-good: #22c55e; --pad-bad: #ef4444; --pad-border: #9aa4b4;
   position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-  width: min(94vw, 380px); background: #fffaf0; color: var(--pad-ink); border: 5px solid var(--pad-border);
+  width: min(94vw, 380px); max-height: calc(100vh - 24px); overflow: auto; background: #fffaf0; color: var(--pad-ink); border: 5px solid var(--pad-border);
   border-radius: 28px; padding: 10px 14px 12px; text-align: center; box-shadow: 0 8px 0 rgba(0,0,0,.3);
   z-index: 10; font-family: Fredoka, ui-rounded, system-ui, sans-serif; font-weight: 600;
   animation: num-pad-rise .35s cubic-bezier(.3,1.5,.5,1); }
@@ -58,7 +59,7 @@ const CSS = `
 .num-pad.shake { animation: num-pad-shake .35s; }
 @keyframes num-pad-shake { 20% { transform: translateX(calc(-50% - 10px)); } 50% { transform: translateX(calc(-50% + 10px)); } 80% { transform: translateX(calc(-50% - 6px)); } }
 @media (max-height: 520px) { .num-pad-keys button { font-size: 1.3rem; padding: .1em 0; } }
-`
+${bigScreenCSS('.num-pad')}`
 
 function createPad(): NumberPad {
   const style = document.createElement('style')

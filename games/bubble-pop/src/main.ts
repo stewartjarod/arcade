@@ -77,11 +77,12 @@ function round(game: Game) {
   root.style.cssText = 'position:fixed;inset:0;font-family:Fredoka,system-ui,sans-serif;user-select:none;pointer-events:none;'
   root.innerHTML = `
     <div id="bp-top" style="position:absolute;top:10px;left:0;right:0;text-align:center;"></div>
-    <div id="bp-q" style="position:absolute;top:56px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,640px);box-sizing:border-box;background:#fffd;border-radius:24px;padding:10px 24px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto;visibility:hidden;"></div>
+    <div id="bp-banner" style="position:absolute;top:66px;left:50%;transform:translateX(-50%);width:max-content;"><div id="bp-q" class="lp-roomy" style="width:max-content;max-width:min(92vw,640px);box-sizing:border-box;background:#fffd;border-radius:24px;padding:10px 24px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto;visibility:hidden;"></div></div>
     <div id="bp-play" style="position:absolute;inset:0;overflow:hidden;"></div>`
   document.body.append(root)
   const top = root.querySelector<HTMLElement>('#bp-top')!
   const qBox = root.querySelector<HTMLElement>('#bp-q')!
+  const banner = root.querySelector<HTMLElement>('#bp-banner')! // holds the question box; we measure this one, since it isn't zoomed
   const play = root.querySelector<HTMLElement>('#bp-play')!
 
   const showTop = () => {
@@ -94,6 +95,7 @@ function round(game: Game) {
   let moment: ReturnType<typeof practice.moment>
   let firstInMoment = true // only a brand-new question can earn the ⚡ bonus, not the "one like it" after a miss
   let live: { el: HTMLButtonElement; y: number; x: number; wobble: number; right: boolean; w: number; h: number; speed: number }[] = []
+  let shown = bubbleCount // how many bubbles this question started with
   let age = 0 // seconds since the bubbles appeared
   let lockedUntil = 0 // after mashing, no pops until `age` gets here
 
@@ -118,24 +120,30 @@ function round(game: Game) {
     showQuestion()
 
     const options = q.options(bubbleCount)
+    shown = options.length // some questions have fewer choices than we'd like bubbles
     const longest = Math.max(...options.map((o) => o.length))
-    const laneWidth = window.innerWidth / bubbleCount
+    const laneWidth = window.innerWidth / shown
     // Numbers fit in a round bubble; words and sentences need a wider one that wraps its text.
     // On a narrow phone every bubble shrinks to fit its lane, so they never cover each other.
-    const want = longest <= 4 ? { w: 110, h: 110, font: 36 } : longest <= 9 ? { w: 170, h: 100, font: 26 } : { w: 240, h: 130, font: longest > 24 ? 19 : 24 }
+    // On a big computer screen they're bigger, so they're easy to read and click.
+    const big = Math.max(1, Math.min(1.5, Math.min(window.innerHeight / 650, window.innerWidth / 1100)))
+    const size = longest <= 4 ? { w: 110, h: 110, font: 36 } : longest <= 9 ? { w: 170, h: 100, font: 26 } : { w: 240, h: 130, font: longest > 24 ? 19 : 24 }
+    const want = { w: size.w * big, h: size.h * big, font: size.font * big }
     const shrink = Math.min(1, (laneWidth - 8) / want.w)
     const w = want.w * shrink
     const h = longest <= 4 ? w : want.h * Math.max(shrink, 0.85)
     const font = Math.max(15, want.font * Math.max(shrink, 0.7))
 
     // The bubbles start just under the question, and take long enough to fall that there's time to read it.
-    const startY = qBox.getBoundingClientRect().bottom + 14
+    // (But always with some room left to fall, even under a tall picture.)
+    const roomToFall = Math.max(60, window.innerHeight * 0.2)
+    const startY = Math.min(banner.getBoundingClientRect().bottom + 14, window.innerHeight - h - roomToFall)
     const seconds = (fallSeconds + readingSeconds(q.text)) / pace
     options.forEach((text, i) => {
       const el = document.createElement('button')
       el.textContent = text
       el.style.cssText = `position:absolute;width:${w}px;height:${h}px;border-radius:50%;padding:6px;line-height:1.1;${bubbleLook(COLORS[(i + popped) % COLORS.length]!)}font:700 ${font}px Fredoka,system-ui;color:#fff;text-shadow:0 0 3px #000b,0 2px 3px #000b;cursor:pointer;pointer-events:auto;touch-action:manipulation;`
-      const lane = (i + 0.5) / bubbleCount
+      const lane = (i + 0.5) / shown
       const y = startY + rand(0, 30)
       const bubble = { el, y, x: lane, wobble: rand(0, 6), right: text === q.answer, w, h, speed: (window.innerHeight - y - h - 10) / seconds }
       // pointerdown, not click: a moving target is easier to hit when the tap counts right away.
@@ -186,7 +194,7 @@ function round(game: Game) {
       pace = nextPace(pace, true)
       // Speedy style: a quick first-try pop earns bonus points.
       const quickLimit = quickPopSeconds(style)
-      const quick = quickLimit > 0 && firstInMoment && live.length === bubbleCount && (performance.now() - q.askedAt) / 1000 <= quickLimit
+      const quick = quickLimit > 0 && firstInMoment && live.length === shown && (performance.now() - q.askedAt) / 1000 <= quickLimit
       if (quick) bonus += QUICK_POINTS
       sparkle(b.el)
       b.el.style.background = '#22c55e'
@@ -313,6 +321,7 @@ function round(game: Game) {
 
   function win() {
     phase = 'over'
+    qBox.style.visibility = 'hidden' // or a tall picture question covers the message
     play.replaceChildren() // clear the leftover bubbles
     const score = Math.max(1, popped * 10 + (heartsMatter(style) ? hearts * 5 : 0) + bonus + partyPops)
     const record = save.highScore(score)
@@ -323,7 +332,7 @@ function round(game: Game) {
     game.hud.message('You popped them all! 🎉', {
       subtitle: [
         `${heartsMatter(style) ? `${hearts} ${hearts === 1 ? 'heart' : 'hearts'} left · ` : ''}score ${score}${bonus ? ` (⚡ ${bonus})` : ''}${record ? ' — NEW RECORD!' : ''}`,
-        grew.length ? ` · 📈 Now learning: ${grew.join(' · ')}` : '',
+        grew.length ? ` · 📈 Now learning: ${grew.slice(0, 3).join(' · ')}` : '' // three is plenty to read,
       ].join(''),
       button: 'Play again',
       onClick: () => game.restart(),
@@ -332,6 +341,7 @@ function round(game: Game) {
 
   function lose() {
     phase = 'over'
+    qBox.style.visibility = 'hidden'
     play.replaceChildren()
     speak('Nice try!')
     game.hud.message('Nice try! 💪', { subtitle: `You popped ${popped} ${popped === 1 ? 'bubble' : 'bubbles'}. Want another go?`, button: 'Try again', onClick: () => game.restart() })

@@ -17,4 +17,9 @@ export function pondFor(grade: number) {
  */
 export const styleFor = playStyleFor
 export const gatorHunts = (style: PlayStyle) => style !== 'cozy'
+/**
+ * How many rows behind the frog the gator stays when it swims on its own. Only wrong picks bring it closer than
+ * this, so nobody gets chomped for reading slowly. (Explorers lose only by guessing wrong twice on one question.)
+ */
+export const gatorKeepsBack = (style: PlayStyle) => (style === 'speedy' ? 1 : 2)
 export const superHopSeconds = (style: PlayStyle) => (style === 'speedy' ? 5 : 0)

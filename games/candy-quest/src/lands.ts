@@ -163,3 +163,10 @@ export const COACH_LINES = {
   ready: 'Great! Bounce on gumdrops. Jump over sticky taffy. Here we go!',
   jumpHint: 'Tap to jump!',
 }
+/** The same lesson for a computer with a keyboard. */
+export const KEYBOARD_LINES = {
+  ...COACH_LINES,
+  drag: 'Press the arrow keys to move Buddy!',
+  tap: 'Now press the space bar to jump!',
+  jumpHint: 'Press the space bar to jump!',
+}

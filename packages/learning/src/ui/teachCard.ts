@@ -2,7 +2,7 @@ import { sfx } from '@arcade/engine'
 import type { Teach } from '../core/types'
 import { styleCard } from './card'
 import { renderPrompt, escapeHTML } from './prompt'
-import { speak } from './speak'
+import { canSpeak, speak } from './speak'
 
 /**
  * A short "here's how it works" card, shown before a question on a topic the kid hasn't tried yet.
@@ -59,7 +59,7 @@ export function teachCard(teach: Teach, { title = '✨ Something new!', parent =
 
     const tools = document.createElement('div')
     tools.className = 'teach-tools'
-    if (teach.say) {
+    if (teach.say && canSpeak(teach.say)) {
       const hear = document.createElement('button')
       hear.type = 'button'
       hear.className = 'lp-say'

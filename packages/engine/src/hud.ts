@@ -46,6 +46,7 @@ export class Hud {
   /**
    * Big centered message, with optional buttons.
    * hud.message('Game Over', { button: 'Try again', onClick: () => game.restart() })
+   * Without a button it's a quick note while the game keeps going, so it's smaller and doesn't dim the screen.
    */
   message(title: string, opts: { subtitle?: string; button?: string; onClick?: () => void; seconds?: number } = {}) {
     this.hideMessage()
@@ -54,16 +55,16 @@ export class Hud {
     Object.assign(box.style, {
       position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center', gap: '16px', textAlign: 'center',
-      background: '#0005', pointerEvents: opts.button ? 'auto' : 'none',
+      background: opts.button ? '#0005' : 'none', pointerEvents: opts.button ? 'auto' : 'none',
     })
     const h = document.createElement('div')
     h.textContent = title
-    Object.assign(h.style, { fontSize: 'clamp(40px, 9vw, 96px)', fontWeight: '800' })
+    Object.assign(h.style, { fontSize: opts.button ? 'clamp(40px, 9vw, 96px)' : 'clamp(36px, 7vw, 64px)', fontWeight: '800' })
     box.appendChild(h)
     if (opts.subtitle) {
       const p = document.createElement('div')
       p.textContent = opts.subtitle
-      p.style.fontSize = '24px'
+      Object.assign(p.style, { fontSize: 'clamp(22px, 2vw, 32px)', maxWidth: 'min(92vw, 1000px)' })
       box.appendChild(p)
     }
     if (opts.button) {

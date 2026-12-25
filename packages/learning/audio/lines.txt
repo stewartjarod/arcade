@@ -1,3 +1,33 @@
+0!
+0.
+1 day!
+1 day.
+1!
+1.
+10 years!
+10 years.
+10!
+10.
+2!
+2.
+3!
+3.
+365 days!
+365 days.
+4!
+4.
+5!
+5.
+6!
+6.
+7!
+7.
+8!
+8.
+88 days!
+88 days.
+9!
+9.
 A new color for Buddy!
 A party hat for Buddy!
 A top hat for Buddy!
@@ -17,8 +47,16 @@ But a map is!
 Chomp!
 Climb on!
 Cross it!
+Earth and Mars!
+Earth and Mars.
+Earth and Mercury!
+Earth and Mercury.
 Earth is our home — the only planet we know has living things.
+Earth spinning!
+Earth spinning.
 Earth!
+Earth, Jupiter, Saturn and Neptune!
+Earth, Jupiter, Saturn and Neptune.
 Earth.
 Find it!
 Follow it!
@@ -44,14 +82,58 @@ I can write my name.
 I know the answer.
 I like to read.
 I will read to you!
+Is it 0?
+Is it 1 day?
+Is it 10 years?
+Is it 10?
+Is it 1?
+Is it 2?
+Is it 365 days?
+Is it 3?
+Is it 4?
+Is it 5?
+Is it 6?
+Is it 7?
+Is it 88 days?
+Is it 8?
+Is it 9?
+Is it Earth and Mars?
+Is it Earth and Mercury?
+Is it Earth spinning?
+Is it Earth, Jupiter, Saturn and Neptune?
 Is it Earth?
+Is it Jupiter and Saturn?
+Is it Jupiter, Saturn, Uranus and Neptune?
 Is it Jupiter?
+Is it Mars and Venus?
 Is it Mars?
+Is it Mercury and Mars?
+Is it Mercury and Venus?
+Is it Mercury, Venus, Earth and Mars?
 Is it Mercury?
 Is it Neptune?
+Is it Saturn's rings?
 Is it Saturn?
+Is it Uranus and Neptune?
 Is it Uranus?
+Is it Venus, Mars, Uranus and Neptune?
 Is it Venus?
+Is it a cloud?
+Is it a comet?
+Is it a dwarf planet?
+Is it a moon?
+Is it a planet?
+Is it a star?
+Is it clouds?
+Is it one day?
+Is it one hour?
+Is it one month?
+Is it one year?
+Is it the Moon hiding?
+Is it the Moon?
+Is it the Sun moving?
+Is it the Sun?
+Is it the asteroid belt?
 It has no moons, and lots of craters.
 It has one Moon.
 It has the fastest winds in the solar system.
@@ -67,17 +149,29 @@ It was the first planet found with a telescope.
 Its Great Red Spot is a storm bigger than Earth.
 Its moon Titan is bigger than the planet Mercury.
 Jump over sticky taffy.
+Jupiter and Saturn!
+Jupiter and Saturn.
 Jupiter is the biggest planet — over 1,000 Earths could fit inside!
 Jupiter!
+Jupiter, Saturn, Uranus and Neptune!
+Jupiter, Saturn, Uranus and Neptune.
 Jupiter.
 Keep going!
 Keep running!
 Look up!
+Mars and Venus!
+Mars and Venus.
 Mars is the Red Planet — its dirt is rusty red.
 Mars!
 Mars.
+Mercury and Mars!
+Mercury and Mars.
+Mercury and Venus!
+Mercury and Venus.
 Mercury is the closest planet to the Sun.
 Mercury!
+Mercury, Venus, Earth and Mars!
+Mercury, Venus, Earth and Mars.
 Mercury.
 Neptune is the farthest planet from the Sun.
 Neptune!
@@ -93,6 +187,7 @@ Next stop: Venus, planet number 2 from the Sun.
 Nice try!
 Not that one.
 Now it is full.
+Now press the space bar to jump!
 Now tap to jump!
 Oceans of water cover most of it.
 Oh no!
@@ -100,16 +195,62 @@ On Venus, the Sun rises in the west.
 On which planet does the Sun rise in the west?
 One more gate to find this map piece.
 One year on Neptune is about 165 Earth years!
+Or 0?
+Or 1 day?
+Or 10 years?
+Or 10?
+Or 1?
+Or 2?
+Or 365 days?
+Or 3?
+Or 4?
+Or 5?
+Or 6?
+Or 7?
+Or 88 days?
+Or 8?
+Or 9?
+Or Earth and Mars?
+Or Earth and Mercury?
+Or Earth spinning?
+Or Earth, Jupiter, Saturn and Neptune?
 Or Earth?
+Or Jupiter and Saturn?
+Or Jupiter, Saturn, Uranus and Neptune?
 Or Jupiter?
+Or Mars and Venus?
 Or Mars?
+Or Mercury and Mars?
+Or Mercury and Venus?
+Or Mercury, Venus, Earth and Mars?
 Or Mercury?
 Or Neptune?
+Or Saturn's rings?
 Or Saturn?
+Or Uranus and Neptune?
 Or Uranus?
+Or Venus, Mars, Uranus and Neptune?
 Or Venus?
+Or a cloud?
+Or a comet?
+Or a dwarf planet?
+Or a moon?
+Or a planet?
+Or a star?
+Or clouds?
+Or one day?
+Or one hour?
+Or one month?
+Or one year?
+Or the Moon hiding?
+Or the Moon?
+Or the Sun moving?
+Or the Sun?
+Or the asteroid belt?
 Pluto used to be called a planet.
 Pop them all!
+Press the arrow keys to move Buddy!
+Press the space bar to jump!
 Put your finger down and slide it to move Buddy!
 Queen Sprinkle says thank you!
 Queen Sprinkle's crown is lost!
@@ -118,6 +259,8 @@ Robot rovers drive around on Mars.
 Run past it!
 Saturn has the biggest, brightest rings, made of ice and rock.
 Saturn!
+Saturn's rings!
+Saturn's rings.
 Saturn.
 Say hi!
 Shh!
@@ -183,11 +326,15 @@ Toot toot!
 Try again!
 Turn right.
 Up we go!
+Uranus and Neptune!
+Uranus and Neptune.
 Uranus spins tipped over on its side.
 Uranus!
 Uranus.
 Venus is the hottest planet — even hotter than Mercury!
 Venus!
+Venus, Mars, Uranus and Neptune!
+Venus, Mars, Uranus and Neptune.
 Venus.
 Wave to it!
 Wave!
@@ -206,6 +353,7 @@ What is between Mars and Jupiter?
 What is it now?
 What is the Sun?
 What makes day and night on Earth?
+What natural satellite travels around Earth?
 Which is the biggest planet?
 Which is the only planet we know has living things?
 Which planet comes right after Earth?
@@ -223,6 +371,7 @@ Which planet comes right before Venus?
 Which planet do we live on?
 Which planet has a giant storm called the Great Red Spot?
 Which planet has big, bright rings?
+Which planet has oceans of liquid water on its surface?
 Which planet has the fastest winds?
 Which planet has the tallest volcano, Olympus Mons?
 Which planet has thick clouds that trap heat like a blanket?
@@ -270,6 +419,18 @@ You had no candy, so the Candy Monster went home hungry!
 You popped them all!
 You toured the whole solar system!
 a
+a cloud!
+a cloud.
+a comet!
+a comet.
+a dwarf planet!
+a dwarf planet.
+a moon!
+a moon.
+a planet!
+a planet.
+a star!
+a star.
 after
 again
 all
@@ -322,6 +483,8 @@ cheese
 chick
 clock
 cloud
+clouds!
+clouds.
 cold
 come
 corn
@@ -338,6 +501,7 @@ down
 drum
 eat
 egg
+eight
 every
 fast
 find
@@ -406,6 +570,7 @@ must
 my
 net
 new
+nine
 no
 nose
 not
@@ -416,6 +581,14 @@ old
 on
 once
 one
+one day!
+one day.
+one hour!
+one hour.
+one month!
+one month.
+one year!
+one year.
 open
 or
 our
@@ -447,6 +620,7 @@ said
 saw
 say
 see
+seven
 shark
 she
 sheep
@@ -475,6 +649,16 @@ ten
 thank
 that
 the
+the Moon hiding!
+the Moon hiding.
+the Moon!
+the Moon.
+the Sun moving!
+the Sun moving.
+the Sun!
+the Sun.
+the asteroid belt!
+the asteroid belt.
 their
 their.
 them
@@ -527,3 +711,4 @@ yellow
 yes
 you
 your
+zero

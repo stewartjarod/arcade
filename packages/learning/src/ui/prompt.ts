@@ -1,4 +1,5 @@
 import type { Prompt } from '../core/types'
+import { bigScreenCSS } from './bigScreen'
 import { canSpeak, speak } from './speak'
 import { mathWords } from './clips'
 
@@ -14,13 +15,14 @@ const CSS = `
 .lp-emoji { font-size: clamp(3rem, 14vw, 4.5rem); line-height: 1.1; filter: drop-shadow(0 4px 0 rgba(0,0,0,.15)); }
 .lp-svg svg { width: min(46vw, 170px); height: auto; display: block; }
 .lp-svg.wide svg { width: min(80vw, 300px); }
+.lp-roomy .lp-svg svg { max-height: 24vh; } /* in a game's own box: a tall picture shrinks, so it never hides the game */
 .lp-text { font-size: clamp(1.15rem, 4.6vw, 1.45rem); font-weight: 700; line-height: 1.3; white-space: pre-line; }
 .lp-text.sum { font-size: clamp(2rem, 9vw, 2.6rem); white-space: nowrap; }
 .lp-text .op { color: #8a5cf6; }
 .lp-say { font: inherit; font-size: 1.3rem; border: 0; border-radius: 999px; background: #ece6ff; box-shadow: 0 3px 0 #c5b8f0;
   padding: .15em .7em; cursor: pointer; margin: 4px 0 2px; }
 .lp-say:active { transform: translateY(2px); box-shadow: 0 1px 0 #c5b8f0; }
-`
+${bigScreenCSS('.lp-roomy')}` // .lp-roomy: for a game's own question box, so it grows on a big screen like our cards do
 
 /**
  * Show a question: picture or drawing, text, and a 🔊 button if it can be read aloud.

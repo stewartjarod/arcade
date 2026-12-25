@@ -1,6 +1,6 @@
 import { COLORS, HATS, STICKERS } from './catalog'
 import { questionHTML } from './questionHtml'
-import { choicePad, findSubject, learner, practiceGrade, skillSummary, speak, spokenText, teachCard, type Prompt, type SkillInfo, type Teach } from '@arcade/learning'
+import { canSpeak, choicePad, findSubject, learner, practiceGrade, skillSummary, speak, spokenText, teachCard, type Prompt, type SkillInfo, type Teach } from '@arcade/learning'
 import { confetti as rain, setMuted } from '@arcade/engine'
 import { REALMS } from './realms'
 import { commit, save } from './save'
@@ -31,6 +31,8 @@ const screen = (html: string) => {
   const el = $('screen')
   el.innerHTML = `<div class="card">${html}</div>`
   el.hidden = false
+  // Enter or Space presses the big yellow button (Play, Next maze, Done).
+  el.querySelector<HTMLElement>('.btn.primary')?.focus({ preventScroll: true })
 }
 export const hideScreen = () => {
   closeLeave()
@@ -182,7 +184,7 @@ export const showFinish = (f: Finish) => {
     <div class="bigstars">${starRow(f.stars)}</div>
     <div class="sub">${f.mistakes === 0 ? 'Perfect run!' : `${f.mistakes} wrong turn${f.mistakes === 1 ? '' : 's'}`} &nbsp;·&nbsp; +${f.bonus} 🧀 bonus</div>
     <div class="prize">${f.sticker}</div>
-    ${f.grew.length ? `<div class="sub">📈 Now practicing: ${f.grew.join(' · ')}</div>` : ''}
+    ${f.grew.length ? `<div class="sub">📈 Now practicing: ${f.grew.slice(0, 3).join(' · ')}</div>` : ''}
     ${f.newRealm ? `<div class="tag">🗺 New realm unlocked: ${f.newRealm}</div>` : ''}
     <div>${f.isNew ? '<span class="tag">New sticker!</span>' : 'Already have it: +20 🧀 instead'}</div>
     <div class="row">
@@ -197,7 +199,7 @@ const showFinishCozy = (f: Finish) => {
   const cheese = cheeseFromFinish(f.bonus, f.isNew)
   // The words that a non-reader can't use go behind ⚙️.
   const extra = [
-    f.grew.length ? `📈 Now practicing: ${f.grew.join(' · ')}` : '',
+    f.grew.length ? `📈 Now practicing: ${f.grew.slice(0, 3).join(' · ')}` : '',
     f.newRealm ? `🗺 New place: ${f.newRealm}` : '',
   ].filter(Boolean)
   screen(`<h2>🎉</h2>
@@ -227,7 +229,9 @@ export const setQuestion = (prompt: Prompt | null) => {
   $('q').classList.toggle('off', prompt === null)
   if (prompt !== null) {
     $('qtext').innerHTML = `${questionHTML(prompt)}<button class="qsay" aria-label="Hear it">🔊</button>`
-    $('qtext').querySelector<HTMLButtonElement>('.qsay')!.onclick = () => speak(spokenText(prompt))
+    const hear = $('qtext').querySelector<HTMLButtonElement>('.qsay')!
+    hear.hidden = !canSpeak(spokenText(prompt)) // no 🔊 if this computer can't say it
+    hear.onclick = () => speak(spokenText(prompt))
     $('qtext').classList.toggle('long', prompt.text.length > 14)
     // A whole story problem: smaller still on a landscape phone, so it doesn't cover the doors.
     $('qtext').classList.toggle('vlong', prompt.text.length > 70)

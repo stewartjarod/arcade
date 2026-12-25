@@ -1,6 +1,6 @@
 import { Game, THREE, burst, clamp, confetti, ease, music, pick, rand, sfx, storage, tone, type Entity, type SceneFn } from '@arcade/engine'
 import { canPick, lessonFor, learner, letterPad, peekLearner, practiceGrade, speak, startPractice, teachCard, type PickOptions, type Practice } from '@arcade/learning'
-import { COACH_LINES, LANDS } from './lands'
+import { COACH_LINES, KEYBOARD_LINES, LANDS } from './lands'
 import { startChase } from './monster'
 import { afterGate, landFor, mapDone, monsterWakes, newMap } from './quest'
 import { coach, landsButton, mapCard, titleCard, toast, type Look } from './ui'
@@ -20,6 +20,10 @@ const game = new Game({ background: LANDS[0]!.sky, lights: true })
 game.renderer.domElement.style.touchAction = 'none' // sliding a finger steers Buddy; it must not scroll or zoom the page
 const save = storage('candy-quest')
 music.play({ chords: [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]], note: 0.35, wave: 'triangle', sparkle: true })
+
+// Not a touch screen? Then there's a keyboard, so the lesson talks about keys instead of fingers.
+const hasKeyboard = !matchMedia('(pointer: coarse)').matches
+const LINES = hasKeyboard ? KEYBOARD_LINES : COACH_LINES
 
 const LANE_X = [-2.4, 0, 2.4]
 const STRETCH = 34 // distance from one gate to the next
@@ -233,6 +237,7 @@ function runLand(index: number): SceneFn {
       state = 'gate'
       game.paused = true
       const solved = await spellIt()
+      if (!alive) return // went back to the lands while spelling
       game.paused = false
       const { piece, helped } = afterGate(map, solved)
 
@@ -309,6 +314,7 @@ function runLand(index: number): SceneFn {
       }
       const record = save.highScore(candies)
       await wait(1.6)
+      if (!alive) return // already went back to the lands
       const last = index === LANDS.length - 1
       game.hud.message(`${land.emoji} Treasure found!`, {
         // Short, so it fits on a phone (the whole treasure line was just said out loud)
@@ -364,20 +370,21 @@ function runLand(index: number): SceneFn {
     /** The first time: Buddy stands still and shows how to move and jump, waiting until the kid does it. */
     async function teach() {
       state = 'teach'
-      let hint = coach('Slide to move!', 'drag')
-      speak(COACH_LINES.drag)
+      let hint = coach(hasKeyboard ? 'Press ⬅ or ➡ to move!' : 'Slide to move!', 'drag', hasKeyboard)
+      speak(LINES.drag)
       await until(() => Math.abs(me.position.x) > 1.4)
       hint.remove()
+      if (!alive) return
       sfx.good(1)
-      hint = coach('Tap to jump!', 'tap')
-      speak(COACH_LINES.tap)
+      hint = coach(hasKeyboard ? 'Press the space bar to jump!' : 'Tap to jump!', 'tap', hasKeyboard)
+      speak(LINES.tap)
       const before = jumps
       await until(() => jumps > before)
       hint.remove()
       if (!alive) return
       sfx.good(3)
       toast('Great! ⭐')
-      speak(COACH_LINES.ready)
+      speak(LINES.ready)
       save.set('taught', true)
       game.after(1.2, () => {
         state = 'run'
@@ -441,8 +448,8 @@ function runLand(index: number): SceneFn {
       if (!ahead) return
       ahead.hinted = true // only once per puddle
       jumpHints++
-      toast('👆 Tap to jump!')
-      speak(COACH_LINES.jumpHint)
+      toast(hasKeyboard ? 'Space bar to jump!' : '👆 Tap to jump!')
+      speak(LINES.jumpHint)
     }
 
     /** Did Buddy run into a gumdrop, a taffy puddle or a candy? */
@@ -486,6 +493,7 @@ function runLand(index: number): SceneFn {
       window.removeEventListener('pointercancel', onUp)
       back.remove()
       letterPad().close()
+      document.querySelectorAll('.teach-card').forEach((c) => c.remove()) // in case we left while one was up
       game.paused = false
     }
   }

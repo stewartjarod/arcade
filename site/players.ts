@@ -9,9 +9,11 @@ import { SUBJECTS, peekLearner, skillSummary, subjectSummary } from '@arcade/lea
 //  Everything is saved in this browser (localStorage).
 // ------------------------------------------------------------------
 
-export function mountPlayers(root: HTMLElement, onChange: () => void) {
+/** The players go in `who` (above the games); what they're learning goes in `progress` (below, so the games come first). */
+export function mountPlayers(who: HTMLElement, progress: HTMLElement, onChange: () => void) {
   const render = () => {
-    root.replaceChildren(...playerRow(rerender), learningCard())
+    who.replaceChildren(...playerRow(rerender))
+    progress.replaceChildren(learningCard())
   }
   const rerender = () => {
     render()

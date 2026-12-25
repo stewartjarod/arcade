@@ -105,8 +105,8 @@ export function chasePanel() {
       <span data-me style="position:absolute;right:4px;top:0;font-size:26px">🏃</span>
       <span data-monster style="position:absolute;top:0;font-size:26px;transition:left .3s">👾</span>
     </div>
-    <div data-q style="position:absolute;top:104px;left:50%;transform:translateX(-50%);max-width:92vw;background:#fffe;border-radius:22px;padding:8px 18px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto"></div>
-    <div data-answers style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;width:min(94vw,560px);pointer-events:auto"></div>`
+    <div data-q class="lp-roomy" style="position:absolute;top:104px;left:50%;transform:translateX(-50%);max-width:min(92vw,640px);background:#fffe;border-radius:22px;padding:8px 18px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto"></div>
+    <div data-answers class="lp-roomy" style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;width:min(94vw,560px);pointer-events:auto"></div>`
   const $ = (k: string) => el.querySelector<HTMLElement>(`[data-${k}]`)!
   const COLORS = ['#ff6b6b', '#ffa94d', '#4dabf7']
   return {
@@ -141,11 +141,13 @@ export function chasePanel() {
 
 /**
  * A big friendly hint with a moving hand: 'drag' slides side to side, 'tap' pokes up and down.
+ * With a keyboard it shows the keys to press instead of a finger.
  * Used to teach the controls the first time, since little kids won't guess them.
  */
-export function coach(text: string, move: 'drag' | 'tap') {
+export function coach(text: string, move: 'drag' | 'tap', keyboard = false) {
+  const picture = !keyboard ? '👆' : move === 'drag' ? '⬅️ ➡️' : '⬇️'
   const el = div('position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);text-align:center;pointer-events:none;')
-  el.innerHTML = `<div data-hand style="font-size:72px;line-height:1">👆</div>
+  el.innerHTML = `<div data-hand style="font-size:72px;line-height:1">${picture}</div>
     <div style="margin-top:6px;font:700 30px Fredoka,system-ui;color:#fff;background:#e64980dd;padding:8px 22px;border-radius:999px;box-shadow:0 5px 0 #0003;white-space:nowrap">${text}</div>`
   const hand = el.querySelector<HTMLElement>('[data-hand]')!
   const frames = move === 'drag'

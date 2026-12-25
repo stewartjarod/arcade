@@ -1,6 +1,6 @@
 import { ixlGradeFor, Learner } from '@arcade/learning'
 import { describe, expect, test } from 'vitest'
-import { pondFor } from './difficulty'
+import { gatorKeepsBack, pondFor } from './difficulty'
 
 // A learner who has practiced math enough to be placed, with these skill levels.
 function learnerWith(levels: Record<string, number>) {
@@ -36,5 +36,14 @@ describe('Lily Hop gets harder as the learner is placed higher', () => {
 
   test('someone who has not been placed yet gets the gentlest pond', () => {
     expect(ixlGradeFor(new Learner('new', null, {}), 'math')).toBeUndefined()
+  })
+})
+
+describe('the gator is fair', () => {
+  test('a slow, careful reader is never caught by the gator swimming on its own', () => {
+    for (const style of ['explorer', 'speedy'] as const) expect(gatorKeepsBack(style)).toBeGreaterThanOrEqual(1)
+  })
+  test('explorers (grades 2–3) can miss once on a question and still be safe', () => {
+    expect(gatorKeepsBack('explorer')).toBeGreaterThan(1)
   })
 })
