@@ -1,7 +1,10 @@
+import clipList from './clipList.json'
+
 /**
  * Recorded voice clips (made by `pnpm voices`). Each sentence we can say has an mp3 in
- * packages/learning/audio/. The file name comes from the text, so the game can find a clip
- * without a big lookup table — and the script that makes the clips uses the same function.
+ * public/voices/. The file name comes from the text, so the game can work out where a clip is.
+ * There are thousands, so games only load a short list of codes (clipList.json) saying which
+ * sentences have one, and fetch a clip when it's time to say it.
  */
 
 /** Break text into sentences, keeping the ending marks ("Yes! Mars!" → ["Yes!", "Mars!"]). */
@@ -35,7 +38,7 @@ export function mathWords(text: string): string {
 }
 
 /** A small, stable number made from text — keeps "Yes!" and "Yes?" from sharing a file. */
-function shortHash(text: string): string {
+export function shortHash(text: string): string {
   let h = 5381
   for (const ch of text) h = (h * 33 + ch.charCodeAt(0)) >>> 0
   return h.toString(36)
@@ -47,18 +50,16 @@ export function clipName(sentence: string): string {
   return `${slug || 'clip'}-${shortHash(sentence)}.mp3`
 }
 
-// Vite turns every mp3 in the audio folder into a URL. If there are none yet, this is just empty.
-const urls = import.meta.glob('../../audio/*.mp3', { query: '?url', import: 'default', eager: true }) as Record<string, string>
+const recorded = new Set(clipList.split(' ').filter(Boolean))
 
-const byName = new Map<string, string>()
-for (const [path, url] of Object.entries(urls)) byName.set(path.slice(path.lastIndexOf('/') + 1), url)
+// Where the clips live. In the built site this code sits in assets/, next door to voices/.
+const folder = import.meta.env.DEV ? '/voices/' : new URL(/* @vite-ignore */ '../voices/', import.meta.url).href
 
 /** The clip URLs for this text, one per sentence — or null if any sentence has no clip yet. */
 export function clipsFor(text: string): string[] | null {
   const parts = sentences(text)
-  if (!parts.length) return null
-  const found = parts.map((s) => byName.get(clipName(s)))
-  return found.every(Boolean) ? (found as string[]) : null
+  if (!parts.length || !parts.every((s) => recorded.has(shortHash(s)))) return null
+  return parts.map((s) => folder + clipName(s))
 }
 
-export const hasAnyClips = () => byName.size > 0
+export const hasAnyClips = () => recorded.size > 0

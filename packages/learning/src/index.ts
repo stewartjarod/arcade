@@ -31,4 +31,4 @@ export { renderPrompt, problemHTML, escapeHTML, spokenText, isWideSvg, emojiRem,
 export { speak, canSpeak } from './ui/speak'
 export { slowDown } from './ui/slowDown'
 export { learningLines, listenOnlyLines } from './voiceLines'
-export { sentences, clipName, mathWords } from './ui/clips'
+export { sentences, clipName, shortHash, mathWords } from './ui/clips'
