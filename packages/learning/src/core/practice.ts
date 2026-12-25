@@ -69,10 +69,13 @@ export class Question {
     return this.item.check ? this.item.check(r) : normalize(r) === normalize(this.item.answer) ? 1 : 0
   }
 
-  /** All the options for multiple choice, with the right answer at `answerAt` (random by default). */
+  /**
+   * All the options for multiple choice, with the right answer at `answerAt` (random by default).
+   * Some questions only have two or three believable wrong answers, so you may get fewer than `count`.
+   */
   options(count = 3, answerAt = Math.floor(Math.random() * count)): string[] {
     const wrong = this.item.wrong(count - 1)
-    return Array.from({ length: count }, (_, i) => (i === answerAt ? this.answer : wrong.shift()!))
+    return Array.from({ length: count }, (_, i) => (i === answerAt ? this.answer : wrong.shift())).filter((o) => o !== undefined)
   }
 
   restartTimer() {

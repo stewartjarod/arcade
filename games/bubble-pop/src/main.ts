@@ -95,6 +95,7 @@ function round(game: Game) {
   let moment: ReturnType<typeof practice.moment>
   let firstInMoment = true // only a brand-new question can earn the ⚡ bonus, not the "one like it" after a miss
   let live: { el: HTMLButtonElement; y: number; x: number; wobble: number; right: boolean; w: number; h: number; speed: number }[] = []
+  let shown = bubbleCount // how many bubbles this question started with
   let age = 0 // seconds since the bubbles appeared
   let lockedUntil = 0 // after mashing, no pops until `age` gets here
 
@@ -119,8 +120,9 @@ function round(game: Game) {
     showQuestion()
 
     const options = q.options(bubbleCount)
+    shown = options.length // some questions have fewer choices than we'd like bubbles
     const longest = Math.max(...options.map((o) => o.length))
-    const laneWidth = window.innerWidth / bubbleCount
+    const laneWidth = window.innerWidth / shown
     // Numbers fit in a round bubble; words and sentences need a wider one that wraps its text.
     // On a narrow phone every bubble shrinks to fit its lane, so they never cover each other.
     // On a big computer screen they're bigger, so they're easy to read and click.
@@ -133,14 +135,14 @@ function round(game: Game) {
     const font = Math.max(15, want.font * Math.max(shrink, 0.7))
 
     // The bubbles start just under the question, and take long enough to fall that there's time to read it.
-    // (Never lower than halfway, so there's always room to fall.)
-    const startY = Math.min(banner.getBoundingClientRect().bottom + 14, window.innerHeight / 2)
+    // (But always with some room left to fall, even under a tall picture.)
+    const startY = Math.min(banner.getBoundingClientRect().bottom + 14, window.innerHeight - h - 200)
     const seconds = (fallSeconds + readingSeconds(q.text)) / pace
     options.forEach((text, i) => {
       const el = document.createElement('button')
       el.textContent = text
       el.style.cssText = `position:absolute;width:${w}px;height:${h}px;border-radius:50%;padding:6px;line-height:1.1;${bubbleLook(COLORS[(i + popped) % COLORS.length]!)}font:700 ${font}px Fredoka,system-ui;color:#fff;text-shadow:0 0 3px #000b,0 2px 3px #000b;cursor:pointer;pointer-events:auto;touch-action:manipulation;`
-      const lane = (i + 0.5) / bubbleCount
+      const lane = (i + 0.5) / shown
       const y = startY + rand(0, 30)
       const bubble = { el, y, x: lane, wobble: rand(0, 6), right: text === q.answer, w, h, speed: (window.innerHeight - y - h - 10) / seconds }
       // pointerdown, not click: a moving target is easier to hit when the tap counts right away.
@@ -191,7 +193,7 @@ function round(game: Game) {
       pace = nextPace(pace, true)
       // Speedy style: a quick first-try pop earns bonus points.
       const quickLimit = quickPopSeconds(style)
-      const quick = quickLimit > 0 && firstInMoment && live.length === bubbleCount && (performance.now() - q.askedAt) / 1000 <= quickLimit
+      const quick = quickLimit > 0 && firstInMoment && live.length === shown && (performance.now() - q.askedAt) / 1000 <= quickLimit
       if (quick) bonus += QUICK_POINTS
       sparkle(b.el)
       b.el.style.background = '#22c55e'
