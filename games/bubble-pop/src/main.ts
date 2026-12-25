@@ -136,7 +136,8 @@ function round(game: Game) {
 
     // The bubbles start just under the question, and take long enough to fall that there's time to read it.
     // (But always with some room left to fall, even under a tall picture.)
-    const startY = Math.min(banner.getBoundingClientRect().bottom + 14, window.innerHeight - h - 200)
+    const roomToFall = Math.max(60, window.innerHeight * 0.2)
+    const startY = Math.min(banner.getBoundingClientRect().bottom + 14, window.innerHeight - h - roomToFall)
     const seconds = (fallSeconds + readingSeconds(q.text)) / pace
     options.forEach((text, i) => {
       const el = document.createElement('button')
