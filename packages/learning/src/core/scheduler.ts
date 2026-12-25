@@ -52,6 +52,12 @@ const MASTERED_WEIGHT = 0.05
 /** How much closer than this (in grades) a question has to be to their aim to get the full weight. */
 const AIM_SLOPE = 2.5
 
+/**
+ * Can this question be asked here? A listen-only one ("spell the word you hear") needs its own words to be
+ * playable: a computer with no built-in voice can only play the sentences we have recorded.
+ */
+const canHear = (it: Item, o: PickOptions = {}) => !it.listen || (o.audio ?? canSpeak(it.prompt.say ?? it.prompt.text))
+
 interface Candidate {
   id: string
   subject: string
@@ -87,9 +93,8 @@ export function canPick(l: Learner, o: PickOptions = {}) {
  */
 export function pickItem(l: Learner, o: PickOptions = {}, avoid?: string | readonly string[], focus: RoundFocus = {}): Item {
   const avoidKeys = typeof avoid === 'string' ? [avoid] : avoid ?? []
-  const audio = o.audio ?? canSpeak()
-  // Try another skill or level when this one repeats a question, or a level is all listen-only and we have no sound.
-  const tryAgain = (it: Item) => avoidKeys.includes(it.key) || (!audio && !!it.listen)
+  // Try another skill or level when this one repeats a question, or a level is all listen-only and we can't say it.
+  const tryAgain = (it: Item) => avoidKeys.includes(it.key) || !canHear(it, o)
   let pick = pickOnce(l, o, avoidKeys, focus)
   for (let i = 0; i < 12 && tryAgain(pick.item); i++) pick = pickOnce(l, o, avoidKeys, focus)
   // Only the question that's actually asked counts toward the round's focus (retries don't).
@@ -110,9 +115,8 @@ function pickOnce(l: Learner, o: PickOptions, avoidKeys: readonly string[], focu
   const subject = chooseSubject(l, all)
   const inSubject = all.filter((c) => c.subject === subject)
   const placing = l.isPlacing(subject)
-  const audio = o.audio ?? canSpeak()
   // A skill that isn't listen-only can still have a listen-only question at some level, so check each question too.
-  const usable = (it: Item) => (!o.formats || it.formats.some((f) => o.formats!.includes(f))) && (audio || !it.listen) && !avoidKeys.includes(it.key)
+  const usable = (it: Item) => (!o.formats || it.formats.some((f) => o.formats!.includes(f))) && canHear(it, o) && !avoidKeys.includes(it.key)
   const done = (item: Item, fresh: boolean): Pick => ({ item, subject, fresh })
 
   // Skill: placing aims at the spot found so far; placed skills stick to the round's focus.
@@ -267,7 +271,7 @@ export function harderLevel(skillId: string, skill: Skill, base: number) {
 /** Another question from the same skill and level (e.g. "try one like it"). */
 export function pickSimilar(to: Item, avoid: string | readonly string[] = to.key): Item {
   const avoidKeys = typeof avoid === 'string' ? [avoid] : avoid
-  const it = generate(to.skill, to.level, (it) => !avoidKeys.includes(it.key))
+  const it = generate(to.skill, to.level, (it) => !avoidKeys.includes(it.key) && canHear(it))
   // Another go at a brand-new topic is still new: a miss on it shouldn't lower their placement either.
   // (Games show the teach card only for fresh questions, so it isn't shown twice.)
   return to.frontier ? { ...it, frontier: true } : it

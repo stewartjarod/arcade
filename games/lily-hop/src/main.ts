@@ -1,6 +1,6 @@
-import { Game, THREE, ball, box, cylinder, group, lerp, storage, confetti, burst, ease, sfx, currentPlayer } from '@arcade/engine'
+import { Game, THREE, ball, box, cylinder, group, lerp, rand, storage, confetti, burst, ease, sfx, currentPlayer } from '@arcade/engine'
 import { escapeHTML, findSubject, lessonFor, peekLearner, practiceGrade, renderPrompt, slowDown, speak, spokenText, startPractice, teachCard, type Question } from '@arcade/learning'
-import { gatorHunts, pondFor, styleFor, superHopSeconds } from './difficulty'
+import { gatorHunts, gatorKeepsBack, pondFor, styleFor, superHopSeconds } from './difficulty'
 
 // ------------------------------------------------------------------
 //  Lily Hop
@@ -23,7 +23,7 @@ const save = storage('lily-hop')
 
 const SPACING = 3.2 // distance between rows of pads
 const LANE_X = [-3, 0, 3]
-const LANE_COLORS = ['#ff6b6b', '#ffa94d', '#4dabf7']
+const LANE_COLORS = ['#ff6b6b', '#ffa94d', '#9775fa'] // no blue: a blue pad disappears on the water
 const GATOR_HEAD_START = 3 // how many rows behind you the gator begins
 const CHEERS = ['Hop! 🐸', 'Nice! ⭐', 'Yes! 🎉', 'Great jump! 🌟']
 
@@ -34,6 +34,21 @@ window.addEventListener('keydown', (e) => {
   const lane = { Digit1: 0, Digit2: 1, Digit3: 2, ArrowLeft: 0, ArrowUp: 1, ArrowDown: 1, ArrowRight: 2, Numpad1: 0, Numpad2: 1, Numpad3: 2 }[e.code]
   if (lane !== undefined) pickNow(lane)
 })
+
+/** A little clump of cattails. */
+const reeds = () =>
+  group(
+    ...[-0.3, 0, 0.35].flatMap((x, i) => {
+      const tall = 1.6 + i * 0.4
+      return [
+        cylinder({ radius: 0.05, height: tall, color: '#2f9e44' }).translateX(x).translateY(tall / 2),
+        cylinder({ radius: 0.13, height: 0.5, color: '#8a5a2b' }).translateX(x).translateY(tall),
+      ]
+    }),
+  )
+/** A small green pad with a pink flower on it. */
+const waterFlower = () =>
+  group(cylinder({ radius: 0.9, height: 0.1, color: '#2f9e44' }), ball({ radius: 0.32, color: '#faa2c1' }).translateY(0.25), ball({ radius: 0.16, color: '#ffe066' }).translateY(0.52))
 
 function level(game: Game) {
   const { grade } = practiceGrade(peekLearner(), subjectId)
@@ -50,7 +65,7 @@ function level(game: Game) {
   let over = false
 
   // --- The pond: row 0 is the start, the last row is the gold finish pad; rows between have three pads ---
-  game.add(box({ size: [80, 0.2, 240], color: '#4dabf7' })).at(0, -0.2, -pond.pads * SPACING * 0.5)
+  game.add(box({ size: [400, 0.2, 400], color: '#4dabf7' })).at(0, -0.2, -pond.pads * SPACING * 0.5)
   const pads: THREE.Object3D[][] = []
   for (let row = 0; row <= pond.pads; row++) {
     const finish = row === pond.pads
@@ -63,6 +78,14 @@ function level(game: Game) {
     }
   }
 
+  // Reeds and water flowers on both sides, so the pond feels alive (kept off the path of pads)
+  for (let z = 6; z > -pond.pads * SPACING - 20; z -= 2.5) {
+    for (const side of [-1, 1]) {
+      const plant = Math.random() < 0.5 ? reeds() : waterFlower()
+      game.add(plant).at(side * rand(6.5, 16), 0, z + rand(-1, 1))
+    }
+  }
+
   // The frog: a green ball with two eyes
   const frog = group(
     ball({ radius: 0.6, color: '#37b24d' }),
@@ -72,14 +95,17 @@ function level(game: Game) {
   const frogEntity = game.add(frog).at(0, 0.6, padZ(0))
 
   // The gator: a long green box with a snout, swimming up the middle
-  const gator = group(box({ size: [1.4, 0.6, 3], color: '#2b8a3e' }), box({ size: [1, 0.4, 1.2], color: '#2f9e44' }).translateZ(-2))
+  const eye = (x: number) => [ball({ radius: 0.24, color: '#fff' }).translateX(x).translateY(0.42).translateZ(-1.2), ball({ radius: 0.12, color: '#222' }).translateX(x).translateY(0.48).translateZ(-1.38)]
+  const gator = group(box({ size: [1.4, 0.6, 3], color: '#2b8a3e' }), box({ size: [1, 0.4, 1.2], color: '#2f9e44' }).translateZ(-2), ...eye(-0.4), ...eye(0.4))
   const gatorEntity = game.add(gator).at(0, 0.2, padZ(gatorRow))
   gator.visible = gatorHunts(style) // cozy (K–1): no gator at all
 
-  // The camera rides along, a little behind and above the frog
+  // The camera rides along, a little behind and above the frog (further back on a tall phone, to fit all three pads)
   game.onUpdate(() => {
-    game.camera.position.lerp(new THREE.Vector3(5, 9, frogEntity.position.z + 14), 0.1)
-    game.camera.lookAt(0, 0, frogEntity.position.z - 2)
+    const wide = innerWidth > innerHeight
+    const spot = wide ? new THREE.Vector3(3.5, 8, 10.5) : new THREE.Vector3(5, 9, 14)
+    game.camera.position.lerp(spot.setZ(spot.z + frogEntity.position.z), 0.1)
+    game.camera.lookAt(0, 0, frogEntity.position.z - 1.5)
   })
 
   // While a hop is happening the frog follows a little arc
@@ -100,14 +126,15 @@ function level(game: Game) {
     await game.tweens.to(gatorEntity.position, { z: padZ(gatorRow) }, 0.5)
     if (gatorRow >= frogRow) lose()
   }
-  // From grade 2 up the gator also swims by itself, so there's a little hurry
-  if (pond.gatorEvery && gatorHunts(style)) game.every(pond.gatorEvery, () => !busy && !over && moveGator())
+  // From grade 2 up the gator also swims by itself, so there's a little hurry (but it can't catch a slow reader)
+  const gatorCanSwim = () => !busy && !over && gatorRow < frogRow - gatorKeepsBack(style)
+  if (pond.gatorEvery && gatorHunts(style)) game.every(pond.gatorEvery, () => gatorCanSwim() && moveGator())
 
   // --- The question and the three answer buttons ---
   const root = document.createElement('div')
   root.style.cssText = 'position:fixed;inset:0;pointer-events:none;font-family:Fredoka,system-ui,sans-serif;'
-  root.innerHTML = `<div id="lh-q" style="position:absolute;top:64px;left:50%;transform:translateX(-50%);max-width:92vw;background:#fffe;border-radius:24px;padding:10px 22px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto"></div>
-    <div id="lh-answers" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;width:min(94vw,640px);pointer-events:auto"></div>`
+  root.innerHTML = `<div id="lh-q" class="lp-roomy" style="position:absolute;top:64px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,640px);box-sizing:border-box;background:#fffe;border-radius:24px;padding:10px 22px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto"></div>
+    <div id="lh-answers" class="lp-roomy" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;width:min(94vw,640px);pointer-events:auto"></div>`
   document.body.append(root)
   const qBox = root.querySelector<HTMLElement>('#lh-q')!
   const answers = root.querySelector<HTMLElement>('#lh-answers')!
@@ -172,16 +199,14 @@ function level(game: Game) {
       button.disabled = true
       button.style.opacity = '.35'
       sfx.bad()
-      // That pad sinks. The first wrong pick on a question brings the gator closer.
+      // That pad sinks, and every wrong pick brings the gator closer.
       const pad = pads[nextRow]?.[lane]
       const sinking = pad ? game.tweens.to(pad.position, { y: -1.2 }, 0.5) : undefined
       showTop()
-      if (!missedThisQuestion) {
-        missedThisQuestion = true
-        wrong++
-        game.hud.message(gatorHunts(style) ? 'Splash! The gator is closer!' : 'Splash! Try another pad!', { seconds: 1.1 })
-        await moveGator()
-      }
+      if (!missedThisQuestion) wrong++ // the score counts a question once
+      missedThisQuestion = true
+      game.hud.message(gatorHunts(style) ? 'Splash! The gator is closer!' : 'Splash! Try another pad!', { seconds: 1.1 })
+      await moveGator()
       await sinking // watch it sink before picking again
       // Tapping without reading? Wait a moment (it grows if they keep doing it).
       if (!over) await slowDown(answers, practice.slowDown(), { say: grade <= 1 ? spokenText(q.prompt) : undefined })

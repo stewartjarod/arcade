@@ -1,9 +1,10 @@
 // Makes the voice clips: `pnpm voices` (add --force to redo them all, e.g. after changing the voice;
-// add --games to record only what the games themselves say, from each games/*/src/lines.ts).
+// add --games to record only what the games themselves say, from each games/*/src/lines.ts,
+// plus the questions you can only answer by hearing them).
 // Finds every line the games say out loud, and records the ones we don't have yet with Kokoro
 // (a free voice that runs on this computer), saving small mp3 files in packages/learning/audio/.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'vite'
@@ -44,6 +45,7 @@ for (const game of readdirSync(join(root, 'games'))) {
     for (const line of mod.LINES) learning.sentences(learning.mathWords(line)).forEach((s) => (lines.add(s), gameLines.add(s)))
   }
 }
+learning.listenOnlyLines().forEach((s) => (lines.add(s), gameLines.add(s)))
 await vite.close()
 
 mkdirSync(outDir, { recursive: true })
@@ -66,9 +68,13 @@ if (todo.length) {
   rmSync(tmp, { recursive: true })
 }
 
-// Clips for lines that no longer exist just waste space.
-const stale = readdirSync(outDir).filter((f) => f.endsWith('.mp3') && !wanted.has(f))
+// Clips for lines that no longer exist just waste space. (Not with --games: questions are made at random,
+// so a small run can miss a line that's still in use, and we'd delete a good clip.)
+const stale = gamesOnly ? [] : readdirSync(outDir).filter((f) => f.endsWith('.mp3') && !wanted.has(f))
 for (const f of stale) unlinkSync(join(outDir, f))
+const linesFile = join(outDir, 'lines.txt')
+const before = existsSync(linesFile) ? readFileSync(linesFile, 'utf8').split('\n').filter(Boolean) : []
+for (const text of before) wanted.set(learning.clipName(text), text) // keep listing clips this run didn't happen to ask for
 const recorded = [...wanted].filter(([name]) => existsSync(join(outDir, name))).map(([, text]) => text)
-writeFileSync(join(outDir, 'lines.txt'), recorded.sort().join('\n') + '\n') // what has a clip: handy to read, not used by the games
+writeFileSync(linesFile, recorded.sort().join('\n') + '\n') // what has a clip: handy to read, not used by the games
 console.log(`${wanted.size} lines wanted, ${recorded.length} have clips (${todo.length} just recorded), ${stale.length} old ones removed.`)

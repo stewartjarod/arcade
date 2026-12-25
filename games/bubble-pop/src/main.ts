@@ -77,7 +77,7 @@ function round(game: Game) {
   root.style.cssText = 'position:fixed;inset:0;font-family:Fredoka,system-ui,sans-serif;user-select:none;pointer-events:none;'
   root.innerHTML = `
     <div id="bp-top" style="position:absolute;top:10px;left:0;right:0;text-align:center;"></div>
-    <div id="bp-q" style="position:absolute;top:56px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,640px);box-sizing:border-box;background:#fffd;border-radius:24px;padding:10px 24px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto;visibility:hidden;"></div>
+    <div id="bp-q" class="lp-roomy" style="position:absolute;top:56px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,640px);box-sizing:border-box;background:#fffd;border-radius:24px;padding:10px 24px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto;visibility:hidden;"></div>
     <div id="bp-play" style="position:absolute;inset:0;overflow:hidden;"></div>`
   document.body.append(root)
   const top = root.querySelector<HTMLElement>('#bp-top')!
@@ -122,7 +122,10 @@ function round(game: Game) {
     const laneWidth = window.innerWidth / bubbleCount
     // Numbers fit in a round bubble; words and sentences need a wider one that wraps its text.
     // On a narrow phone every bubble shrinks to fit its lane, so they never cover each other.
-    const want = longest <= 4 ? { w: 110, h: 110, font: 36 } : longest <= 9 ? { w: 170, h: 100, font: 26 } : { w: 240, h: 130, font: longest > 24 ? 19 : 24 }
+    // On a big computer screen they're bigger, so they're easy to read and click.
+    const big = Math.max(1, Math.min(1.5, Math.min(window.innerHeight / 650, window.innerWidth / 1100)))
+    const size = longest <= 4 ? { w: 110, h: 110, font: 36 } : longest <= 9 ? { w: 170, h: 100, font: 26 } : { w: 240, h: 130, font: longest > 24 ? 19 : 24 }
+    const want = { w: size.w * big, h: size.h * big, font: size.font * big }
     const shrink = Math.min(1, (laneWidth - 8) / want.w)
     const w = want.w * shrink
     const h = longest <= 4 ? w : want.h * Math.max(shrink, 0.85)
@@ -313,6 +316,7 @@ function round(game: Game) {
 
   function win() {
     phase = 'over'
+    qBox.style.visibility = 'hidden' // or a tall picture question covers the message
     play.replaceChildren() // clear the leftover bubbles
     const score = Math.max(1, popped * 10 + (heartsMatter(style) ? hearts * 5 : 0) + bonus + partyPops)
     const record = save.highScore(score)
@@ -323,7 +327,7 @@ function round(game: Game) {
     game.hud.message('You popped them all! 🎉', {
       subtitle: [
         `${heartsMatter(style) ? `${hearts} ${hearts === 1 ? 'heart' : 'hearts'} left · ` : ''}score ${score}${bonus ? ` (⚡ ${bonus})` : ''}${record ? ' — NEW RECORD!' : ''}`,
-        grew.length ? ` · 📈 Now learning: ${grew.join(' · ')}` : '',
+        grew.length ? ` · 📈 Now learning: ${grew.slice(0, 3).join(' · ')}` : '' // three is plenty to read,
       ].join(''),
       button: 'Play again',
       onClick: () => game.restart(),
@@ -332,6 +336,7 @@ function round(game: Game) {
 
   function lose() {
     phase = 'over'
+    qBox.style.visibility = 'hidden'
     play.replaceChildren()
     speak('Nice try!')
     game.hud.message('Nice try! 💪', { subtitle: `You popped ${popped} ${popped === 1 ? 'bubble' : 'bubbles'}. Want another go?`, button: 'Try again', onClick: () => game.restart() })

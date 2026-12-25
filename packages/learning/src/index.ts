@@ -19,7 +19,7 @@ export { ixlScore, scoreLabel, startLevel, itemGrade, POINTS_PER_GRADE } from '.
 
 // Subjects.
 export { SUBJECTS, findSkill, findSubject } from './subjects'
-export { PLANETS, PLANET_CARDS, PLANET_MNEMONIC, type PlanetCard } from './subjects/space'
+export { PLANETS, PLANET_CARDS, PLANET_MNEMONIC, SPACE_ANSWERS, type PlanetCard } from './subjects/space'
 
 // Ready-made UI.
 export { challenge, mathChallenge, type ChallengeOptions, type ChallengeResult } from './ui/challenge'
@@ -30,5 +30,5 @@ export { letterPad, type LetterPad } from './ui/letterPad'
 export { renderPrompt, problemHTML, escapeHTML, spokenText, isWideSvg, emojiRem, emojiHTML } from './ui/prompt'
 export { speak, canSpeak } from './ui/speak'
 export { slowDown } from './ui/slowDown'
-export { learningLines } from './voiceLines'
+export { learningLines, listenOnlyLines } from './voiceLines'
 export { sentences, clipName, mathWords } from './ui/clips'

@@ -25,7 +25,9 @@ export class Input {
   constructor(private el: HTMLElement) {
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return
-      if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault()
+      // Stop Space and the arrows from scrolling the page... but Space on a button should still press it.
+      const onButton = e.code === 'Space' && !!(e.target as Element).closest?.('button, a, input, summary')
+      if ((e.code === 'Space' && !onButton) || e.code.startsWith('Arrow')) e.preventDefault()
       this.held.add(e.code)
       this.pressedThisFrame.add(e.code)
     })
@@ -34,6 +36,12 @@ export class Input {
       this.releasedThisFrame.add(e.code)
     })
     window.addEventListener('blur', () => this.held.clear())
+    // A clicked button keeps the keyboard's attention, so the next Space (jump!) would press it again. Let go of it.
+    // (`detail` is 0 when the "click" came from the keyboard.)
+    window.addEventListener('click', (e) => {
+      const button = (e.target as Element).closest?.('button')
+      if (e.detail > 0 && button === document.activeElement) button?.blur()
+    })
     el.addEventListener('pointermove', (e) => this.setPointer(e))
     el.addEventListener('pointerdown', (e) => {
       this.setPointer(e)

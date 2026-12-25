@@ -1,4 +1,5 @@
 import type { Prompt } from '../core/types'
+import { bigScreenCSS } from './bigScreen'
 import { canSpeak, speak } from './speak'
 import { mathWords } from './clips'
 
@@ -20,7 +21,7 @@ const CSS = `
 .lp-say { font: inherit; font-size: 1.3rem; border: 0; border-radius: 999px; background: #ece6ff; box-shadow: 0 3px 0 #c5b8f0;
   padding: .15em .7em; cursor: pointer; margin: 4px 0 2px; }
 .lp-say:active { transform: translateY(2px); box-shadow: 0 1px 0 #c5b8f0; }
-`
+${bigScreenCSS('.lp-roomy')}` // .lp-roomy: for a game's own question box, so it grows on a big screen like our cards do
 
 /**
  * Show a question: picture or drawing, text, and a 🔊 button if it can be read aloud.

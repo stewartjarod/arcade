@@ -1,3 +1,5 @@
+import { bigScreenCSS } from './bigScreen'
+
 /** The pop-up card look shared by the choice pad and letter pad (matches the number pad). */
 let styled = false
 
@@ -23,7 +25,7 @@ export function styleCard() {
   box-shadow: 0 4px 0 #c5b8f0; cursor: pointer; transition: transform .06s, box-shadow .06s; }
 .lp-key:active { transform: translateY(3px); box-shadow: 0 1px 0 #c5b8f0; }
 .lp-key.go { background: var(--pad-good); color: #fff; box-shadow: 0 4px 0 #15803d; }
-`
+${bigScreenCSS('.lp-card')}`
   document.head.append(style)
 }
 
