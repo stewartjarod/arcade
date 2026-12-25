@@ -77,11 +77,12 @@ function round(game: Game) {
   root.style.cssText = 'position:fixed;inset:0;font-family:Fredoka,system-ui,sans-serif;user-select:none;pointer-events:none;'
   root.innerHTML = `
     <div id="bp-top" style="position:absolute;top:10px;left:0;right:0;text-align:center;"></div>
-    <div id="bp-q" class="lp-roomy" style="position:absolute;top:56px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,640px);box-sizing:border-box;background:#fffd;border-radius:24px;padding:10px 24px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto;visibility:hidden;"></div>
+    <div id="bp-banner" style="position:absolute;top:66px;left:50%;transform:translateX(-50%);width:max-content;"><div id="bp-q" class="lp-roomy" style="width:max-content;max-width:min(92vw,640px);box-sizing:border-box;background:#fffd;border-radius:24px;padding:10px 24px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto;visibility:hidden;"></div></div>
     <div id="bp-play" style="position:absolute;inset:0;overflow:hidden;"></div>`
   document.body.append(root)
   const top = root.querySelector<HTMLElement>('#bp-top')!
   const qBox = root.querySelector<HTMLElement>('#bp-q')!
+  const banner = root.querySelector<HTMLElement>('#bp-banner')! // holds the question box; we measure this one, since it isn't zoomed
   const play = root.querySelector<HTMLElement>('#bp-play')!
 
   const showTop = () => {
@@ -132,7 +133,8 @@ function round(game: Game) {
     const font = Math.max(15, want.font * Math.max(shrink, 0.7))
 
     // The bubbles start just under the question, and take long enough to fall that there's time to read it.
-    const startY = qBox.getBoundingClientRect().bottom + 14
+    // (Never lower than halfway, so there's always room to fall.)
+    const startY = Math.min(banner.getBoundingClientRect().bottom + 14, window.innerHeight / 2)
     const seconds = (fallSeconds + readingSeconds(q.text)) / pace
     options.forEach((text, i) => {
       const el = document.createElement('button')

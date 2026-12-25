@@ -19,7 +19,7 @@ export { ixlScore, scoreLabel, startLevel, itemGrade, POINTS_PER_GRADE } from '.
 
 // Subjects.
 export { SUBJECTS, findSkill, findSubject } from './subjects'
-export { PLANETS, PLANET_CARDS, PLANET_MNEMONIC, SPACE_ANSWERS, type PlanetCard } from './subjects/space'
+export { PLANETS, PLANET_CARDS, PLANET_MNEMONIC, SPACE_ANSWERS, SPACE_QUESTIONS, type PlanetCard } from './subjects/space'
 
 // Ready-made UI.
 export { challenge, mathChallenge, type ChallengeOptions, type ChallengeResult } from './ui/challenge'

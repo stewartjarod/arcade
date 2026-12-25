@@ -15,6 +15,7 @@ const CSS = `
 .lp-emoji { font-size: clamp(3rem, 14vw, 4.5rem); line-height: 1.1; filter: drop-shadow(0 4px 0 rgba(0,0,0,.15)); }
 .lp-svg svg { width: min(46vw, 170px); height: auto; display: block; }
 .lp-svg.wide svg { width: min(80vw, 300px); }
+.lp-roomy .lp-svg svg { max-height: 24vh; } /* in a game's own box: a tall picture shrinks, so it never hides the game */
 .lp-text { font-size: clamp(1.15rem, 4.6vw, 1.45rem); font-weight: 700; line-height: 1.3; white-space: pre-line; }
 .lp-text.sum { font-size: clamp(2rem, 9vw, 2.6rem); white-space: nowrap; }
 .lp-text .op { color: #8a5cf6; }

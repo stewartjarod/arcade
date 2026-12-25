@@ -59,6 +59,9 @@ export const SPACE_ANSWERS: string[] = [
   ...new Set([...FACTS.flatMap((f) => [f.a, ...(f.wrong ?? [])]), '0', '1', '2', '3', '4', '5', '6', '7']),
 ].filter((a) => !(PLANETS as readonly string[]).includes(a))
 
+/** Every question about a planet fact, so Rocket Tour can record them all (a random sample can miss one). */
+export const SPACE_QUESTIONS: string[] = FACTS.map((f) => f.q)
+
 function factItem(f: Fact): ItemSpec {
   return {
     key: f.q,

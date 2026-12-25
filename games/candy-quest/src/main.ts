@@ -374,6 +374,7 @@ function runLand(index: number): SceneFn {
       speak(LINES.drag)
       await until(() => Math.abs(me.position.x) > 1.4)
       hint.remove()
+      if (!alive) return
       sfx.good(1)
       hint = coach(hasKeyboard ? 'Press the space bar to jump!' : 'Tap to jump!', 'tap', hasKeyboard)
       speak(LINES.tap)
