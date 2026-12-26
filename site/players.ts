@@ -144,12 +144,14 @@ function openEditor(player: Player | null, changed: () => void) {
   }
 
   // The grade is where a new player starts (on IXL's scale); the games then find their real level quickly, up or down.
+  const gradeTitle = el('h3', '', 'What grade are you in?')
   const grades = el('div', 'choices words')
   GRADES.forEach((g, i) => {
     const b = choice(g, i === grade, () => {
       grade = grade === i ? undefined : i
       grades.querySelectorAll('.on').forEach((n) => n.classList.remove('on'))
       if (grade !== undefined) b.classList.add('on')
+      gradeTitle.classList.remove('please')
     })
     grades.append(b)
   })
@@ -183,7 +185,14 @@ function openEditor(player: Player | null, changed: () => void) {
   ok.type = 'submit'
   buttons.append(cancel, ok)
 
-  form.addEventListener('submit', () => {
+  form.addEventListener('submit', (e) => {
+    // Without a grade the games would start a 2nd grader on Kindergarten questions, so ask a new player for it.
+    if (!player && grade === undefined) {
+      e.preventDefault()
+      gradeTitle.classList.add('please')
+      gradeTitle.scrollIntoView({ block: 'center' })
+      return
+    }
     if (player) updatePlayer(player.id, { name: name.value, avatar, color, grade, focus })
     else createPlayer({ name: name.value, avatar, color, grade, focus })
     changed()
@@ -192,7 +201,7 @@ function openEditor(player: Player | null, changed: () => void) {
   form.append(
     el('h2', '', player ? `Change ${player.name}` : 'New player'),
     preview, name, el('h3', '', 'Pick a buddy'), avatars, el('h3', '', 'Pick a color'), colors,
-    el('h3', '', 'What grade are you in?'), grades, el('h3', '', 'Practice more of…'), focuses, buttons,
+    gradeTitle, grades, el('h3', '', 'Practice more of…'), focuses, buttons,
   )
   dialog.append(form)
   dialog.addEventListener('close', () => dialog.remove())

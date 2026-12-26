@@ -96,6 +96,8 @@ footer button.grownups { font: inherit; font-size: 0.85em; background: none; bor
 .editor::backdrop { background: #0009; backdrop-filter: blur(3px); }
 .editor h2 { margin: 0 0 12px; }
 .editor h3 { margin: 18px 0 8px; font-size: 1rem; opacity: 0.8; }
+.editor h3.please { color: #ffd43b; font-size: 1.3rem; opacity: 1; animation: please 0.4s; } /* "you missed this one!" */
+@keyframes please { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 .editor .preview {
   width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center;
   font-size: 3.4rem; box-shadow: 0 6px 0 #0005;
