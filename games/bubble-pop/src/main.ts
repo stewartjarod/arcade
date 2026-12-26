@@ -129,15 +129,20 @@ function round(game: Game) {
     const big = Math.max(1, Math.min(1.5, Math.min(window.innerHeight / 650, window.innerWidth / 1100)))
     const size = longest <= 4 ? { w: 110, h: 110, font: 36 } : longest <= 9 ? { w: 170, h: 100, font: 26 } : { w: 240, h: 130, font: longest > 24 ? 19 : 24 }
     const want = { w: size.w * big, h: size.h * big, font: size.font * big }
-    const shrink = Math.min(1, (laneWidth - 8) / want.w)
-    const w = want.w * shrink
-    const h = longest <= 4 ? w : want.h * Math.max(shrink, 0.85)
-    const font = Math.max(15, want.font * Math.max(shrink, 0.7))
+    const laneFit = Math.min(1, (laneWidth - 8) / want.w)
+    // On a short screen (a phone held sideways) they get shorter too, so they can start under the question and still
+    // have room to fall. Never below 60%, or they'd be too small to read: under a very tall picture they overlap it a bit.
+    const questionBottom = banner.getBoundingClientRect().bottom + 14
+    const roomToFall = Math.max(60, window.innerHeight * 0.2)
+    const heightFit = Math.min(1, Math.max(0.6, (window.innerHeight - questionBottom - roomToFall) / want.h))
+    const isNumber = longest <= 4
+    const w = want.w * (isNumber ? Math.min(laneFit, heightFit) : laneFit)
+    const h = isNumber ? w : want.h * Math.min(Math.max(laneFit, 0.85), heightFit)
+    const font = Math.max(15, want.font * Math.min(Math.max(laneFit, 0.7), heightFit))
 
     // The bubbles start just under the question, and take long enough to fall that there's time to read it.
     // (But always with some room left to fall, even under a tall picture.)
-    const roomToFall = Math.max(60, window.innerHeight * 0.2)
-    const startY = Math.min(banner.getBoundingClientRect().bottom + 14, window.innerHeight - h - roomToFall)
+    const startY = Math.min(questionBottom, window.innerHeight - h - roomToFall)
     const seconds = (fallSeconds + readingSeconds(q.text)) / pace
     options.forEach((text, i) => {
       const el = document.createElement('button')

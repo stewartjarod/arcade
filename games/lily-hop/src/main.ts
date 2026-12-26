@@ -133,8 +133,9 @@ function level(game: Game) {
   // --- The question and the three answer buttons ---
   const root = document.createElement('div')
   root.style.cssText = 'position:fixed;inset:0;pointer-events:none;font-family:Fredoka,system-ui,sans-serif;'
-  root.innerHTML = `<div id="lh-q" class="lp-roomy" style="position:absolute;top:64px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,640px);box-sizing:border-box;background:#fffe;border-radius:24px;padding:10px 22px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto"></div>
-    <div id="lh-answers" class="lp-roomy" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;width:min(94vw,640px);pointer-events:auto"></div>`
+  // On a narrow screen the answers sit a little higher, so the "🏠 Arcade" button never covers one.
+  root.innerHTML = `<style>#lh-answers { bottom: 18px } @media (max-width: 1040px) { #lh-answers { bottom: 58px } }</style><div id="lh-q" class="lp-roomy" style="position:absolute;top:64px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92vw,640px);box-sizing:border-box;background:#fffe;border-radius:24px;padding:10px 22px;box-shadow:0 6px 0 #0002;text-align:center;pointer-events:auto"></div>
+    <div id="lh-answers" class="lp-roomy" style="position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:12px;width:min(94vw,640px);pointer-events:auto"></div>`
   document.body.append(root)
   const qBox = root.querySelector<HTMLElement>('#lh-q')!
   const answers = root.querySelector<HTMLElement>('#lh-answers')!
@@ -147,7 +148,8 @@ function level(game: Game) {
 
   const showTop = () => {
     game.hud.set('pads', `🪷 ${frogRow} / ${pond.pads}`, 'top-left')
-    game.hud.set('grade', `🐸 Lily Hop · ${subjectName.toLowerCase()}${streak >= 2 ? ` · 🔥 ${streak}` : ''}`, 'top')
+    const title = window.innerWidth < 600 ? '🐸' : '🐸 Lily Hop ·' // a phone only has room for the frog
+    game.hud.set('grade', `${title} ${subjectName.toLowerCase()}${streak >= 2 ? ` · 🔥 ${streak}` : ''}`, 'top')
     game.hud.set('best', `🏆 ${save.get('best', 0)}`, 'top-right')
   }
 
