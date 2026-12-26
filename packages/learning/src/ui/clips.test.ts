@@ -34,6 +34,8 @@ it('spells out money, fractions and times, which voices read wrong', () => {
   expect(mathWords('$0.05')).toBe('5 cents')
   expect(mathWords('Which is more, 1/2 or 3/4?')).toBe('Which is more, 1 half or 3 fourths?')
   expect(mathWords('From 3:00 to 4:05, not 4:15')).toBe("From 3 o'clock to 4 oh 5, not 4:15")
+  expect(mathWords('$1.5')).toBe('1 dollar and 50 cents')
+  expect(mathWords('2 1/4 cups')).toBe('2 and 1 fourth cups')
   expect(mathWords('5/16')).toBe('5 over 16')
 })
 

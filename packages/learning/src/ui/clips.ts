@@ -37,7 +37,8 @@ function moneyWords(dollars: string, cents = '00'): string {
  */
 export function mathWords(text: string): string {
   return text
-    .replace(/\$(\d+(?:,\d{3})*)(?:\.(\d\d))?(?!\d)/g, (_, dollars, cents) => moneyWords(dollars, cents))
+    .replace(/\$(\d+(?:,\d{3})*)(?:\.(\d{1,2}))?(?!\d|\.\d)/g, (_, dollars, cents) => moneyWords(dollars, cents?.padEnd(2, '0')))
+    .replace(/(\d) (\d+\/\d)/g, '$1 and $2') // "2 1/4" → "2 and 1 fourth"
     .replace(/(?<![\d/])(\d+)\/(\d+)(?![\d/])/g, (_, top, bottom) => fractionWords(top, bottom))
     .replace(/\b(\d{1,2}):00\b/g, "$1 o'clock") // voices say "three zero zero"
     .replace(/\b(\d{1,2}):0(\d)\b/g, '$1 oh $2')
