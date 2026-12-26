@@ -83,6 +83,9 @@ async function playOne(url: string): Promise<void> {
 
 /** Play clips one after another; if one fails, say the whole thing with the browser voice. */
 async function playClips(urls: string[], id: number, fallback: () => void) {
+  // Fetch them all now, so there's no wait between the pieces of a sentence.
+  const ctx = audioContext()
+  if (ctx) urls.forEach((url) => loadClip(ctx, url).catch(() => {})) // if one fails, playOne tries again and tells us
   for (const url of urls) {
     if (id !== playId) return
     try {

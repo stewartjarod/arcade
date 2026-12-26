@@ -37,6 +37,41 @@ export function mathWords(text: string): string {
     .replace(/ what( number)?$/, ' what$1?') // still a question. ("what number?", not a bare "what?": voices stretch that into "wahhh")
 }
 
+/** A number inside a sentence: "427", "1,204", "$5", "3:15", "0.5". (Not the 2 in "2nd" or "2-digit".) */
+const NUMBER = /(?<![\w-])\$?\d[\d,]*(?:[.:]\d+)?(?![\w-])/g
+
+/** Say a big number in two parts, so we don't need a clip for every one: "4,273" → "4 thousand" and "273". */
+function numberPieces(number: string): string[] {
+  const n = number.replace(/,/g, '')
+  if (!/^\d{4,6}$/.test(n)) return [n]
+  const rest = Number(n) % 1000
+  return [`${Math.floor(Number(n) / 1000)} thousand`, ...(rest ? [`${rest}`] : [])]
+}
+
+/**
+ * Cut a sentence with numbers into pieces we can play one after another: "427 minus 193" → "427," "minus," "193."
+ * There are far too many sums to record each one, but they're all made of the same numbers and words.
+ * The comma tells the voice there's more to come; only the last piece sounds like an ending.
+ */
+export function sentencePieces(text: string): string[] {
+  const end = text.match(/[.!?]+$/)?.[0] ?? '.'
+  const body = text.replace(/[.!?]+$/, '')
+  const parts: string[] = []
+  let from = 0
+  const addWords = (words: string) => {
+    const w = words.replace(/^[\s,;:]+|[\s,;:]+$/g, '')
+    if (w) parts.push(w)
+  }
+  for (const m of body.matchAll(NUMBER)) {
+    addWords(body.slice(from, m.index))
+    parts.push(...numberPieces(m[0].replace(/,$/, '')))
+    from = m.index + m[0].length
+  }
+  addWords(body.slice(from))
+  // A number at the end of a question can share the clip of a number that ends a sentence.
+  return parts.map((p, i) => (i < parts.length - 1 ? `${p},` : /^[\d.:$]+$/.test(p) ? `${p}.` : p + end))
+}
+
 /** A small, stable number made from text — keeps "Yes!" and "Yes?" from sharing a file. */
 export function shortHash(text: string): string {
   let h = 5381
@@ -55,11 +90,12 @@ const recorded = new Set(clipList.split(' ').filter(Boolean))
 // Where the clips live. In the built site this code sits in assets/, next door to voices/.
 const folder = import.meta.env.DEV ? '/voices/' : new URL(/* @vite-ignore */ '../voices/', import.meta.url).href
 
-/** The clip URLs for this text, one per sentence — or null if any sentence has no clip yet. */
+const isRecorded = (line: string) => recorded.has(shortHash(line))
+
+/** The clip URLs for this text: one per sentence, or a few when we join a sentence from pieces. Null if any part has no clip. */
 export function clipsFor(text: string): string[] | null {
-  const parts = sentences(text)
-  if (!parts.length || !parts.every((s) => recorded.has(shortHash(s)))) return null
-  return parts.map((s) => folder + clipName(s))
+  const lines = sentences(text).flatMap((s) => (isRecorded(s) ? [s] : sentencePieces(s)))
+  return lines.length && lines.every(isRecorded) ? lines.map((line) => folder + clipName(line)) : null
 }
 
 export const hasAnyClips = () => recorded.size > 0

@@ -86,6 +86,7 @@ for (const f of stale) unlinkSync(join(outDir, f))
 for (const text of before) wanted.set(learning.clipName(text), text) // keep listing clips this run didn't happen to ask for
 const recorded = [...wanted].filter(([name]) => existsSync(join(outDir, name))).map(([, text]) => text)
 writeFileSync(linesFile, recorded.sort().join('\n') + '\n') // what has a clip: handy to read, not used by the games
-// The list the games load: one short code per clip.
-writeFileSync(join(root, 'packages/learning/src/ui/clipList.json'), JSON.stringify(recorded.map(learning.shortHash).sort().join(' ')) + '\n')
-console.log(`${wanted.size} lines wanted, ${recorded.length} have clips (${todo.length} just recorded), ${stale.length} old ones removed.`)
+// The list the games load: one short code per clip, taken from the end of its file name.
+const codes = readdirSync(outDir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(f.lastIndexOf('-') + 1, -'.mp3'.length)).sort()
+writeFileSync(join(root, 'packages/learning/src/ui/clipList.json'), JSON.stringify(codes.join(' ')) + '\n')
+console.log(`${wanted.size} lines wanted, ${codes.length} clips (${todo.length} just recorded), ${stale.length} old ones removed.`)
