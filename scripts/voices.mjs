@@ -2,20 +2,22 @@
 // add --games to record only what the games themselves say, from each games/*/src/lines.ts,
 // plus the questions you can only answer by hearing them).
 // Finds every line the games say out loud, and records the ones we don't have yet with Kokoro
-// (a free voice that runs on this computer), saving small mp3 files in packages/learning/audio/.
+// (a free voice that runs on this computer), saving small mp3 files in public/voices/.
+// Another flag: --index only rebuilds the list of clips.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'vite'
 
 const root = new URL('..', import.meta.url).pathname
-const outDir = join(root, 'packages/learning/audio')
+const outDir = join(root, 'public/voices')
 const cacheDir = join(root, '.voices') // Python + voice model (~350 MB) live here; git ignores it
 const VOICE = process.env.VOICE ?? 'af_bella'
 const SPEED = process.env.SPEED ?? '0.9' // a little slow is kind to new readers
 const force = process.argv.includes('--force')
 const gamesOnly = process.argv.includes('--games')
+const indexOnly = process.argv.includes('--index')
 
 // Kokoro lives in a python venv so it doesn't touch the rest of the machine.
 const py = join(cacheDir, 'venv/bin/python')
@@ -50,31 +52,35 @@ await vite.close()
 
 mkdirSync(outDir, { recursive: true })
 const wanted = new Map([...lines].map((text) => [learning.clipName(text), text]))
-const todo = [...wanted].filter(([name, text]) => (force || !existsSync(join(outDir, name))) && (!gamesOnly || gameLines.has(text)))
+const todo = indexOnly ? [] : [...wanted].filter(([name, text]) => (force || !existsSync(join(outDir, name))) && (!gamesOnly || gameLines.has(text)))
 
-if (todo.length) {
-  console.log(`Recording ${todo.length} lines…`)
+// Record in small batches, so if we stop halfway the finished clips are kept and the next run carries on.
+const BATCH = 200
+if (todo.length) console.log(`Recording ${todo.length} lines…`)
+for (let start = 0; start < todo.length; start += BATCH) {
+  const batch = todo.slice(start, start + BATCH)
   const tmp = mkdtempSync(join(tmpdir(), 'voices-'))
-  const jobs = Object.fromEntries(todo.map(([name, text]) => [join(tmp, name + '.wav'), text]))
+  const jobs = Object.fromEntries(batch.map(([name, text]) => [join(tmp, name + '.wav'), text]))
   execFileSync(py, [join(root, 'scripts/voices.py'), cacheDir, VOICE, SPEED], {
     input: JSON.stringify(jobs),
     stdio: ['pipe', 'inherit', 'inherit'],
     env: { ...process.env, PYTHONWARNINGS: 'ignore' },
   })
-  for (const [name] of todo) {
+  for (const [name] of batch) {
     // Small mono mp3 — words are only a few KB.
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(tmp, name + '.wav'), '-ac', '1', '-ar', '24000', '-b:a', '48k', join(outDir, name)])
   }
   rmSync(tmp, { recursive: true })
+  console.log(`${start + batch.length} of ${todo.length} done`)
 }
 
-// Clips for lines that no longer exist just waste space. (Not with --games: questions are made at random,
-// so a small run can miss a line that's still in use, and we'd delete a good clip.)
-const stale = gamesOnly ? [] : readdirSync(outDir).filter((f) => f.endsWith('.mp3') && !wanted.has(f))
-for (const f of stale) unlinkSync(join(outDir, f))
-const linesFile = join(outDir, 'lines.txt')
+const linesFile = join(root, 'packages/learning/audio/lines.txt')
 const before = existsSync(linesFile) ? readFileSync(linesFile, 'utf8').split('\n').filter(Boolean) : []
+
 for (const text of before) wanted.set(learning.clipName(text), text) // keep listing clips this run didn't happen to ask for
 const recorded = [...wanted].filter(([name]) => existsSync(join(outDir, name))).map(([, text]) => text)
 writeFileSync(linesFile, recorded.sort().join('\n') + '\n') // what has a clip: handy to read, not used by the games
-console.log(`${wanted.size} lines wanted, ${recorded.length} have clips (${todo.length} just recorded), ${stale.length} old ones removed.`)
+// The list the games load: one short code per clip, taken from the end of its file name.
+const codes = readdirSync(outDir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(f.lastIndexOf('-') + 1, -'.mp3'.length)).sort()
+writeFileSync(join(root, 'packages/learning/src/ui/clipList.json'), JSON.stringify(codes.join(' ')) + '\n')
+console.log(`${wanted.size} lines wanted, ${codes.length} clips (${todo.length} just recorded).`)

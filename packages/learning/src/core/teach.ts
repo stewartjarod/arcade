@@ -58,7 +58,7 @@ function sayFor(text: string, example?: Teach['example']): string {
 export const kidLabel = (label: string) => label.replace(/[:(\s]*\bgrades?\s*\d+\)?/gi, '').trim()
 
 /** Make sure a spoken line ends like a sentence, so the voice pauses before the next one. */
-const sentence = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`)
+export const sentence = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`)
 
 /** The teach card for an item. Uses the skill's own `teach()` when it has one; otherwise a generic card. */
 export function lessonFor(item: Item): Teach {
