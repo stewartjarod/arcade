@@ -55,20 +55,24 @@ mkdirSync(outDir, { recursive: true })
 const wanted = new Map([...lines].map((text) => [learning.clipName(text), text]))
 const todo = indexOnly ? [] : [...wanted].filter(([name, text]) => (force || !existsSync(join(outDir, name))) && (!gamesOnly || gameLines.has(text)))
 
-if (todo.length) {
-  console.log(`Recording ${todo.length} lines…`)
+// Record in small batches, so if we stop halfway the finished clips are kept and the next run carries on.
+const BATCH = 200
+if (todo.length) console.log(`Recording ${todo.length} lines…`)
+for (let start = 0; start < todo.length; start += BATCH) {
+  const batch = todo.slice(start, start + BATCH)
   const tmp = mkdtempSync(join(tmpdir(), 'voices-'))
-  const jobs = Object.fromEntries(todo.map(([name, text]) => [join(tmp, name + '.wav'), text]))
+  const jobs = Object.fromEntries(batch.map(([name, text]) => [join(tmp, name + '.wav'), text]))
   execFileSync(py, [join(root, 'scripts/voices.py'), cacheDir, VOICE, SPEED], {
     input: JSON.stringify(jobs),
     stdio: ['pipe', 'inherit', 'inherit'],
     env: { ...process.env, PYTHONWARNINGS: 'ignore' },
   })
-  for (const [name] of todo) {
+  for (const [name] of batch) {
     // Small mono mp3 — words are only a few KB.
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(tmp, name + '.wav'), '-ac', '1', '-ar', '24000', '-b:a', '48k', join(outDir, name)])
   }
   rmSync(tmp, { recursive: true })
+  console.log(`${start + batch.length} of ${todo.length} done`)
 }
 
 const linesFile = join(root, 'packages/learning/audio/lines.txt')
