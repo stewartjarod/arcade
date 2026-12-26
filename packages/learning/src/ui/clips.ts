@@ -37,7 +37,8 @@ function moneyWords(dollars: string, cents = '00'): string {
  */
 export function mathWords(text: string): string {
   return text
-    .replace(/\$(\d+(?:,\d{3})*)(?:\.(\d\d))?(?!\d)/g, (_, dollars, cents) => moneyWords(dollars, cents))
+    .replace(/\$(\d+(?:,\d{3})*)(?:\.(\d{1,2}))?(?!\d|\.\d)/g, (_, dollars, cents) => moneyWords(dollars, cents?.padEnd(2, '0')))
+    .replace(/(\d) (\d+\/\d)/g, '$1 and $2') // "2 1/4" → "2 and 1 fourth"
     .replace(/(?<![\d/])(\d+)\/(\d+)(?![\d/])/g, (_, top, bottom) => fractionWords(top, bottom))
     .replace(/\b(\d{1,2}):00\b/g, "$1 o'clock") // voices say "three zero zero"
     .replace(/\b(\d{1,2}):0(\d)\b/g, '$1 oh $2')
@@ -113,10 +114,16 @@ const folder = import.meta.env.DEV ? '/voices/' : new URL(/* @vite-ignore */ '..
 
 const isRecorded = (line: string) => recorded.has(shortHash(line))
 
+/** The recorded line that says this. "16 minus 4" and "16 minus 4." sound the same, so either clip will do. */
+function recordedLine(line: string): string | undefined {
+  const twin = line.endsWith('.') ? line.slice(0, -1) : `${line}.`
+  return [line, twin].find(isRecorded)
+}
+
 /** The clip URLs for this text: one per sentence, or a few when we join a sentence from pieces. Null if any part has no clip. */
 export function clipsFor(text: string): string[] | null {
-  const lines = sentences(text).flatMap((s) => (isRecorded(s) ? [s] : sentencePieces(s)))
-  return lines.length && lines.every(isRecorded) ? lines.map((line) => folder + clipName(line)) : null
+  const lines = sentences(text).flatMap((s) => (recordedLine(s) ? [s] : sentencePieces(s))).map(recordedLine)
+  return lines.length && lines.every((line) => line !== undefined) ? lines.map((line) => folder + clipName(line)) : null
 }
 
 export const hasAnyClips = () => recorded.size > 0
