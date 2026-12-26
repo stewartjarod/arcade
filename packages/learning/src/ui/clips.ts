@@ -114,10 +114,16 @@ const folder = import.meta.env.DEV ? '/voices/' : new URL(/* @vite-ignore */ '..
 
 const isRecorded = (line: string) => recorded.has(shortHash(line))
 
+/** The recorded line that says this. "16 minus 4" and "16 minus 4." sound the same, so either clip will do. */
+function recordedLine(line: string): string | undefined {
+  const twin = line.endsWith('.') ? line.slice(0, -1) : `${line}.`
+  return [line, twin].find(isRecorded)
+}
+
 /** The clip URLs for this text: one per sentence, or a few when we join a sentence from pieces. Null if any part has no clip. */
 export function clipsFor(text: string): string[] | null {
-  const lines = sentences(text).flatMap((s) => (isRecorded(s) ? [s] : sentencePieces(s)))
-  return lines.length && lines.every(isRecorded) ? lines.map((line) => folder + clipName(line)) : null
+  const lines = sentences(text).flatMap((s) => (recordedLine(s) ? [s] : sentencePieces(s))).map(recordedLine)
+  return lines.length && lines.every((line) => line !== undefined) ? lines.map((line) => folder + clipName(line)) : null
 }
 
 export const hasAnyClips = () => recorded.size > 0

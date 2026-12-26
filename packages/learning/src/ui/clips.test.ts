@@ -16,6 +16,11 @@ it('finds a clip for each sentence, and none when a sentence was never recorded'
   expect(clipsFor('Nice try! Nobody ever recorded this one.')).toBeNull()
 })
 
+it("a missing full stop doesn't stop us finding the clip", () => {
+  expect(clipsFor('16 minus 4.')).not.toBeNull()
+  expect(clipsFor('16 minus 4')).toEqual(clipsFor('16 minus 4.'))
+})
+
 it('cuts a sentence with numbers into pieces we can join', () => {
   expect(sentencePieces('427 minus 193')).toEqual(['427,', 'minus,', '193.'])
   expect(sentencePieces('58 plus 36 equals what number?')).toEqual(['58,', 'plus,', '36,', 'equals what number?'])
