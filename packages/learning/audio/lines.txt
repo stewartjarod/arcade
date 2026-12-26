@@ -135,6 +135,7 @@
 1 plus 9 equals what number?
 1 plus 9.
 1 plus 9?
+1 plus what equals 10?
 1 plus what equals 2?
 1 plus what equals 3?
 1 plus what equals 4?
@@ -314,6 +315,7 @@
 12 plus 8
 12, 10, 8, what number?
 12, 14, 16, what number?
+12, 22, 32, what number?
 120, 110, 100, what number?
 1200, 1300, 1400, what number?
 13 minus 1 equals what number?
@@ -1005,6 +1007,7 @@
 65, 75, 85, what number?
 66, 76, 86, what number?
 67, 77, 87, what number?
+68, 78, 88, what number?
 69, 79, 89, what number?
 7 minus 1
 7 minus 1 equals what number?
@@ -1255,6 +1258,7 @@
 9 minus 8.
 9 minus 8?
 9 minus what equals 1?
+9 minus what equals 2?
 9 minus what equals 3?
 9 minus what equals 4?
 9 minus what equals 5?
@@ -1491,9 +1495,13 @@ Ava has 18 stickers.
 Ava has 19 stickers.
 Ava has 20 stickers.
 Ava has a blue ball.
+Ava has a blue book.
 Ava has a blue box.
 Ava has a blue cup.
+Ava has a blue drum.
 Ava has a blue hat.
+Ava has a brown ball.
+Ava has a brown bike.
 Ava has a brown book.
 Ava has a brown box.
 Ava has a brown cup.
@@ -1520,11 +1528,14 @@ Ava has a pink ball.
 Ava has a pink bike.
 Ava has a pink book.
 Ava has a pink box.
+Ava has a pink cup.
 Ava has a pink drum.
 Ava has a pink hat.
 Ava has a pink kite.
+Ava has a purple ball.
 Ava has a purple bike.
 Ava has a purple book.
+Ava has a purple box.
 Ava has a purple cup.
 Ava has a purple drum.
 Ava has a purple hat.
@@ -1537,35 +1548,16 @@ Ava has a red cup.
 Ava has a red drum.
 Ava has a red hat.
 Ava has a red kite.
+Ava has a yellow ball.
+Ava has a yellow bike.
 Ava has a yellow book.
 Ava has a yellow box.
 Ava has a yellow cup.
 Ava has a yellow drum.
 Ava has a yellow hat.
 Ava has a yellow kite.
-Ava has saved $1.
-Ava has saved $10.
-Ava has saved $11.
-Ava has saved $12.
-Ava has saved $13.
-Ava has saved $14.
-Ava has saved $15.
-Ava has saved $16.
-Ava has saved $17.
-Ava has saved $2.
-Ava has saved $3.
-Ava has saved $4.
-Ava has saved $5.
-Ava has saved $6.
-Ava has saved $7.
-Ava has saved $8.
-Ava has saved $9.
 Ava made a card for her grandpa.
 Ava rode her bike for the first time.
-Ava wants a toy that costs $14.
-Ava wants a toy that costs $19.
-Ava wants a toy that costs $4.
-Ava wants a toy that costs $9.
 Ava went to the beach.
 Ava went to the farm.
 Ava went to the lake.
@@ -1607,6 +1599,7 @@ Ben found blank old coin in the sand.
 Ben got a pet fish.
 Ben grabs his blank.
 Ben has a blue ball.
+Ben has a blue bike.
 Ben has a blue book.
 Ben has a blue box.
 Ben has a blue cup.
@@ -1623,10 +1616,15 @@ Ben has a brown kite.
 Ben has a dog named Max.
 Ben has a green ball.
 Ben has a green bike.
+Ben has a green book.
 Ben has a green box.
 Ben has a green cup.
 Ben has a green drum.
+Ben has a green hat.
+Ben has a green kite.
 Ben has a orange ball.
+Ben has a orange bike.
+Ben has a orange book.
 Ben has a orange box.
 Ben has a orange cup.
 Ben has a orange drum.
@@ -1636,6 +1634,7 @@ Ben has a pink ball.
 Ben has a pink bike.
 Ben has a pink book.
 Ben has a pink box.
+Ben has a pink cup.
 Ben has a pink drum.
 Ben has a pink hat.
 Ben has a pink kite.
@@ -1647,6 +1646,7 @@ Ben has a purple cup.
 Ben has a purple drum.
 Ben has a purple hat.
 Ben has a purple kite.
+Ben has a red ball.
 Ben has a red bike.
 Ben has a red book.
 Ben has a red box.
@@ -1654,6 +1654,7 @@ Ben has a red cup.
 Ben has a red drum.
 Ben has a red hat.
 Ben has a red kite.
+Ben has a yellow ball.
 Ben has a yellow bike.
 Ben has a yellow box.
 Ben has a yellow cup.
@@ -2928,11 +2929,14 @@ Leo has 20 stickers.
 Leo has a blue ball.
 Leo has a blue bike.
 Leo has a blue book.
+Leo has a blue box.
 Leo has a blue cup.
 Leo has a blue hat.
 Leo has a blue kite.
+Leo has a brown ball.
 Leo has a brown bike.
 Leo has a brown book.
+Leo has a brown box.
 Leo has a brown cup.
 Leo has a brown drum.
 Leo has a brown hat.
@@ -2965,6 +2969,7 @@ Leo has a purple ball.
 Leo has a purple bike.
 Leo has a purple book.
 Leo has a purple box.
+Leo has a purple cup.
 Leo has a purple drum.
 Leo has a purple hat.
 Leo has a purple kite.
@@ -2972,6 +2977,7 @@ Leo has a red ball.
 Leo has a red bike.
 Leo has a red book.
 Leo has a red box.
+Leo has a red cup.
 Leo has a red drum.
 Leo has a red hat.
 Leo has a red kite.
@@ -2983,29 +2989,10 @@ Leo has a yellow cup.
 Leo has a yellow drum.
 Leo has a yellow hat.
 Leo has a yellow kite.
-Leo has saved $1.
-Leo has saved $10.
-Leo has saved $11.
-Leo has saved $12.
-Leo has saved $13.
-Leo has saved $14.
-Leo has saved $15.
-Leo has saved $16.
-Leo has saved $2.
-Leo has saved $3.
-Leo has saved $4.
-Leo has saved $5.
-Leo has saved $6.
-Leo has saved $7.
-Leo has saved $8.
-Leo has saved $9.
 Leo helped his grandpa plant tomatoes.
 Leo likes cats.
 Leo lost his blue mitten in the snow.
 Leo planted corn.
-Leo wants a toy that costs $13.
-Leo wants a toy that costs $18.
-Leo wants a toy that costs $8.
 Leo went to the beach.
 Leo went to the farm.
 Leo went to the lake.
@@ -3034,6 +3021,7 @@ Lily has a brown bike.
 Lily has a brown book.
 Lily has a brown box.
 Lily has a brown cup.
+Lily has a brown drum.
 Lily has a brown hat.
 Lily has a brown kite.
 Lily has a green ball.
@@ -3042,8 +3030,11 @@ Lily has a green book.
 Lily has a green box.
 Lily has a green cup.
 Lily has a green drum.
+Lily has a green hat.
+Lily has a green kite.
 Lily has a orange ball.
 Lily has a orange bike.
+Lily has a orange book.
 Lily has a orange box.
 Lily has a orange cup.
 Lily has a orange drum.
@@ -3052,8 +3043,10 @@ Lily has a orange kite.
 Lily has a pink ball.
 Lily has a pink bike.
 Lily has a pink book.
+Lily has a pink box.
 Lily has a pink cup.
 Lily has a pink drum.
+Lily has a pink hat.
 Lily has a pink kite.
 Lily has a purple ball.
 Lily has a purple bike.
@@ -3062,12 +3055,14 @@ Lily has a purple box.
 Lily has a purple cup.
 Lily has a purple drum.
 Lily has a purple hat.
+Lily has a purple kite.
 Lily has a red ball.
 Lily has a red bike.
 Lily has a red book.
 Lily has a red box.
 Lily has a red cup.
 Lily has a red drum.
+Lily has a red hat.
 Lily has a red kite.
 Lily has a yellow ball.
 Lily has a yellow bike.
@@ -3141,6 +3136,7 @@ Max has 19 stickers.
 Max has 20 stickers.
 Max has a bandage on his knee and walks slowly with a limp.
 Max has a blue ball.
+Max has a blue bike.
 Max has a blue book.
 Max has a blue box.
 Max has a blue cup.
@@ -3148,6 +3144,7 @@ Max has a blue drum.
 Max has a blue hat.
 Max has a blue kite.
 Max has a brown ball.
+Max has a brown bike.
 Max has a brown book.
 Max has a brown box.
 Max has a brown cup.
@@ -3160,8 +3157,11 @@ Max has a green book.
 Max has a green box.
 Max has a green cup.
 Max has a green drum.
+Max has a green hat.
 Max has a green kite.
 Max has a orange ball.
+Max has a orange bike.
+Max has a orange book.
 Max has a orange box.
 Max has a orange cup.
 Max has a orange drum.
@@ -3186,11 +3186,14 @@ Max has a purple kite.
 Max has a red ball.
 Max has a red bike.
 Max has a red book.
+Max has a red box.
+Max has a red cup.
 Max has a red drum.
 Max has a red hat.
 Max has a red kite.
 Max has a yellow ball.
 Max has a yellow bike.
+Max has a yellow book.
 Max has a yellow box.
 Max has a yellow cup.
 Max has a yellow drum.
@@ -3301,9 +3304,11 @@ Mia has 9 fish.
 Mia has 9 frogs.
 Mia has 9 stars.
 Mia has a blue ball.
+Mia has a blue bike.
 Mia has a blue book.
 Mia has a blue box.
 Mia has a blue cup.
+Mia has a blue drum.
 Mia has a blue hat.
 Mia has a blue kite.
 Mia has a brown ball.
@@ -3321,6 +3326,7 @@ Mia has a green cup.
 Mia has a green drum.
 Mia has a green hat.
 Mia has a green kite.
+Mia has a orange ball.
 Mia has a orange bike.
 Mia has a orange book.
 Mia has a orange box.
@@ -3335,6 +3341,7 @@ Mia has a pink box.
 Mia has a pink cup.
 Mia has a pink drum.
 Mia has a pink hat.
+Mia has a pink kite.
 Mia has a purple ball.
 Mia has a purple bike.
 Mia has a purple book.
@@ -3348,37 +3355,22 @@ Mia has a red bike.
 Mia has a red box.
 Mia has a red cup.
 Mia has a red drum.
+Mia has a red hat.
 Mia has a red kite.
 Mia has a yellow ball.
 Mia has a yellow bike.
 Mia has a yellow book.
+Mia has a yellow box.
 Mia has a yellow cup.
 Mia has a yellow drum.
 Mia has a yellow hat.
 Mia has a yellow kite.
-Mia has saved $1.
-Mia has saved $10.
-Mia has saved $11.
-Mia has saved $12.
-Mia has saved $13.
-Mia has saved $14.
-Mia has saved $2.
-Mia has saved $3.
-Mia has saved $4.
-Mia has saved $5.
-Mia has saved $6.
-Mia has saved $7.
-Mia has saved $8.
-Mia has saved $9.
 Mia is my friend.
 Mia likes to paint.
 Mia painted a picture.
 Mia put on her hat and went to the pool.
 Mia puts on her blank.
 Mia ran into the waves and dug in the warm sand with her shovel.
-Mia wants a toy that costs $11.
-Mia wants a toy that costs $16.
-Mia wants a toy that costs $6.
 Mia went to the beach.
 Mia went to the farm.
 Mia went to the lake.
@@ -3809,6 +3801,7 @@ Sam has a blue bike.
 Sam has a blue book.
 Sam has a blue box.
 Sam has a blue cup.
+Sam has a blue drum.
 Sam has a blue hat.
 Sam has a blue kite.
 Sam has a brown ball.
@@ -3826,6 +3819,7 @@ Sam has a green cup.
 Sam has a green drum.
 Sam has a green hat.
 Sam has a green kite.
+Sam has a orange ball.
 Sam has a orange bike.
 Sam has a orange book.
 Sam has a orange box.
@@ -3833,6 +3827,8 @@ Sam has a orange cup.
 Sam has a orange drum.
 Sam has a orange hat.
 Sam has a orange kite.
+Sam has a pink ball.
+Sam has a pink bike.
 Sam has a pink book.
 Sam has a pink box.
 Sam has a pink cup.
@@ -3846,10 +3842,14 @@ Sam has a purple box.
 Sam has a purple cup.
 Sam has a purple drum.
 Sam has a purple hat.
+Sam has a purple kite.
 Sam has a red ball.
 Sam has a red bike.
 Sam has a red book.
+Sam has a red box.
+Sam has a red cup.
 Sam has a red drum.
+Sam has a red hat.
 Sam has a red kite.
 Sam has a yellow ball.
 Sam has a yellow bike.
@@ -3859,28 +3859,10 @@ Sam has a yellow cup.
 Sam has a yellow drum.
 Sam has a yellow hat.
 Sam has a yellow kite.
-Sam has saved $1.
-Sam has saved $10.
-Sam has saved $11.
-Sam has saved $12.
-Sam has saved $13.
-Sam has saved $14.
-Sam has saved $15.
-Sam has saved $2.
-Sam has saved $3.
-Sam has saved $4.
-Sam has saved $5.
-Sam has saved $6.
-Sam has saved $7.
-Sam has saved $8.
-Sam has saved $9.
 Sam is my friend.
 Sam likes to read at night.
 Sam put on his mittens and slid on the ice.
 Sam saw blank elephant at the zoo.
-Sam wants a toy that costs $12.
-Sam wants a toy that costs $17.
-Sam wants a toy that costs $7.
 Sam washed his hands.
 Sam went to the beach.
 Sam went to the farm.
@@ -3938,25 +3920,6 @@ She baked the bread.
 She blank a good reader.
 She blank a red bike.
 She brought a box of homemade muffins.
-She buys a toy for $1.
-She buys a toy for $10.
-She buys a toy for $11.
-She buys a toy for $12.
-She buys a toy for $13.
-She buys a toy for $14.
-She buys a toy for $15.
-She buys a toy for $16.
-She buys a toy for $17.
-She buys a toy for $18.
-She buys a toy for $19.
-She buys a toy for $2.
-She buys a toy for $3.
-She buys a toy for $4.
-She buys a toy for $5.
-She buys a toy for $6.
-She buys a toy for $7.
-She buys a toy for $8.
-She buys a toy for $9.
 She cut a slice.
 She cut the bread.
 She drew a big heart on the front.
@@ -4343,37 +4306,59 @@ The blank runs along the tracks to the city.
 The blank says baa.
 The blank tells what a word means.
 The blank twinkles in the night sky.
+The blue bird can dance.
+The blue bird can jump.
+The blue bird can paint.
+The blue bird can run.
 The blue bird can sing.
 The blue bug can jump.
 The blue bug can paint.
 The blue bug can run.
+The blue bug can sing.
+The blue bug can skip.
 The blue bug can swim.
 The blue cat can dance.
+The blue cat can paint.
 The blue cat can read.
 The blue cat can run.
+The blue cat can sing.
 The blue cat can skip.
 The blue cat can swim.
 The blue dog can dance.
+The blue dog can jump.
 The blue dog can paint.
+The blue dog can run.
+The blue dog can skip.
+The blue dog can swim.
+The blue duck can jump.
 The blue duck can read.
 The blue duck can run.
 The blue duck can sing.
+The blue duck can swim.
+The blue fish can dance.
 The blue fish can paint.
+The blue fish can run.
 The blue fish can sing.
 The blue fish can skip.
 The blue fox can jump.
 The blue fox can paint.
 The blue fox can read.
+The blue fox can run.
 The blue fox can sing.
+The blue fox can skip.
 The blue fox can swim.
+The blue frog can dance.
 The blue frog can jump.
 The blue frog can paint.
 The blue frog can read.
+The blue frog can skip.
 The blue hen can dance.
 The blue hen can jump.
 The blue hen can paint.
 The blue hen can read.
+The blue hen can swim.
 The blue pig can dance.
+The blue pig can jump.
 The blue pig can paint.
 The blue pig can read.
 The blue pig can run.
@@ -4391,10 +4376,13 @@ The brave firefighter climbed the ladder to help.
 The bread was stale.
 The bridge was sturdy and would not break, even with many cars.
 The brown bird can dance.
+The brown bird can jump.
 The brown bird can paint.
 The brown bird can read.
+The brown bird can sing.
 The brown bird can skip.
 The brown bird can swim.
+The brown bug can dance.
 The brown bug can jump.
 The brown bug can paint.
 The brown bug can run.
@@ -4407,24 +4395,38 @@ The brown cat can read.
 The brown cat can run.
 The brown cat can swim.
 The brown dog can dance.
+The brown dog can paint.
+The brown dog can read.
 The brown dog can sing.
 The brown dog can skip.
+The brown duck can dance.
 The brown duck can read.
 The brown duck can run.
 The brown duck can skip.
 The brown fish can sing.
 The brown fish can skip.
 The brown fish can swim.
+The brown fox can dance.
+The brown fox can run.
+The brown fox can sing.
 The brown fox can skip.
 The brown fox can swim.
+The brown frog can dance.
+The brown frog can jump.
 The brown frog can paint.
+The brown frog can read.
 The brown frog can run.
+The brown frog can skip.
 The brown hen can jump.
 The brown hen can paint.
+The brown hen can read.
 The brown hen can skip.
 The brown hen can swim.
 The brown pig can dance.
+The brown pig can jump.
+The brown pig can paint.
 The brown pig can run.
+The brown pig can sing.
 The brown pig can skip.
 The brown pig can swim.
 The bug is blue.
@@ -4707,18 +4709,26 @@ The grasshopper played and saved none.
 The green bird can dance.
 The green bird can jump.
 The green bird can paint.
+The green bird can read.
+The green bird can run.
 The green bird can sing.
 The green bird can swim.
 The green bug can dance.
 The green bug can jump.
+The green bug can paint.
+The green bug can read.
 The green bug can run.
 The green bug can sing.
 The green bug can skip.
+The green bug can swim.
 The green cat can dance.
 The green cat can jump.
 The green cat can paint.
+The green cat can read.
+The green cat can run.
 The green cat can skip.
 The green dog can dance.
+The green dog can jump.
 The green dog can paint.
 The green dog can run.
 The green dog can sing.
@@ -4729,16 +4739,26 @@ The green duck can read.
 The green duck can skip.
 The green duck can swim.
 The green fish can dance.
+The green fish can paint.
+The green fish can sing.
 The green fish can skip.
 The green fox can dance.
+The green fox can jump.
+The green fox can paint.
 The green fox can read.
 The green fox can run.
 The green fox can sing.
+The green fox can swim.
 The green frog can dance.
 The green frog can jump.
+The green frog can run.
+The green frog can sing.
+The green frog can skip.
 The green hen can jump.
 The green hen can paint.
 The green hen can read.
+The green hen can run.
+The green hen can sing.
 The green hen can skip.
 The green hen can swim.
 The green pig can dance.
@@ -4864,17 +4884,25 @@ The number at the top of a page is the blank.
 The oats were hot.
 The old man was ancient.
 The old robot cleaned the house every day.
+The orange bird can dance.
 The orange bird can paint.
 The orange bird can run.
+The orange bird can skip.
 The orange bird can swim.
 The orange bug can jump.
 The orange bug can paint.
+The orange bug can read.
 The orange bug can run.
+The orange bug can skip.
+The orange cat can jump.
 The orange cat can paint.
 The orange cat can read.
 The orange cat can run.
 The orange cat can sing.
+The orange cat can skip.
+The orange cat can swim.
 The orange dog can dance.
+The orange dog can jump.
 The orange dog can paint.
 The orange dog can run.
 The orange dog can sing.
@@ -4885,22 +4913,33 @@ The orange duck can paint.
 The orange duck can read.
 The orange duck can run.
 The orange duck can sing.
+The orange duck can swim.
+The orange fish can jump.
 The orange fish can paint.
 The orange fish can read.
+The orange fish can run.
 The orange fish can sing.
 The orange fish can skip.
 The orange fish can swim.
+The orange fox can dance.
 The orange fox can jump.
 The orange fox can paint.
 The orange fox can read.
 The orange fox can sing.
+The orange frog can dance.
 The orange frog can jump.
+The orange frog can read.
 The orange frog can sing.
+The orange frog can skip.
 The orange frog can swim.
 The orange hen can dance.
 The orange hen can jump.
+The orange hen can paint.
+The orange hen can read.
+The orange hen can run.
 The orange hen can skip.
 The orange pig can dance.
+The orange pig can jump.
 The orange pig can read.
 The orange pig can run.
 The orange pig can skip.
@@ -4943,34 +4982,49 @@ The pilot flies a plane to Maine.
 The pine tree smelled blank.
 The pink bird can dance.
 The pink bird can jump.
+The pink bird can paint.
 The pink bird can read.
 The pink bird can run.
 The pink bird can sing.
+The pink bird can swim.
+The pink bug can dance.
 The pink bug can jump.
 The pink bug can paint.
 The pink bug can read.
 The pink bug can run.
+The pink bug can sing.
 The pink bug can skip.
 The pink bug can swim.
+The pink cat can dance.
 The pink cat can jump.
 The pink cat can paint.
 The pink cat can read.
 The pink cat can run.
 The pink cat can skip.
+The pink cat can swim.
+The pink dog can dance.
 The pink dog can jump.
+The pink dog can read.
 The pink dog can run.
+The pink dog can sing.
 The pink dog can skip.
 The pink dog can swim.
 The pink duck can dance.
+The pink duck can jump.
+The pink duck can paint.
 The pink duck can read.
 The pink duck can run.
 The pink duck can sing.
+The pink fish can dance.
 The pink fish can sing.
 The pink fish can skip.
 The pink fish can swim.
 The pink fox can dance.
+The pink fox can jump.
+The pink fox can paint.
 The pink fox can read.
 The pink fox can sing.
+The pink fox can swim.
 The pink frog can dance.
 The pink frog can jump.
 The pink frog can read.
@@ -4979,10 +5033,15 @@ The pink frog can swim.
 The pink hen can dance.
 The pink hen can jump.
 The pink hen can paint.
+The pink hen can run.
 The pink hen can skip.
 The pink hen can swim.
 The pink pig can jump.
 The pink pig can paint.
+The pink pig can read.
+The pink pig can run.
+The pink pig can sing.
+The pink pig can skip.
 The pirate hid his gold under a palm tree.
 The plane flies over the ice.
 The plant grew tall in summer.
@@ -5000,39 +5059,58 @@ The puppy was tiny.
 The puppy went for a walk.
 The purple bird can dance.
 The purple bird can paint.
+The purple bird can read.
 The purple bird can sing.
 The purple bird can skip.
 The purple bird can swim.
+The purple bug can dance.
+The purple bug can jump.
 The purple bug can paint.
+The purple bug can read.
+The purple bug can run.
+The purple bug can sing.
 The purple bug can skip.
+The purple bug can swim.
+The purple cat can dance.
 The purple cat can paint.
 The purple cat can read.
+The purple cat can run.
+The purple cat can sing.
 The purple cat can skip.
 The purple dog can dance.
 The purple dog can jump.
 The purple dog can paint.
+The purple dog can read.
 The purple dog can run.
 The purple dog can skip.
 The purple dog can swim.
 The purple duck can dance.
 The purple duck can jump.
+The purple duck can read.
 The purple duck can skip.
 The purple duck can swim.
 The purple fish can jump.
 The purple fish can read.
+The purple fish can sing.
 The purple fish can skip.
+The purple fish can swim.
 The purple fox can dance.
 The purple fox can jump.
 The purple fox can paint.
+The purple fox can sing.
+The purple fox can skip.
 The purple frog can dance.
 The purple frog can jump.
 The purple frog can paint.
 The purple frog can run.
 The purple frog can skip.
+The purple frog can swim.
 The purple hen can dance.
+The purple hen can read.
 The purple hen can sing.
 The purple hen can skip.
 The purple pig can paint.
+The purple pig can sing.
 The purple pig can skip.
 The queen bee lays the eggs.
 The rain fell.
@@ -5041,36 +5119,56 @@ The rainbow appeared.
 The red bird can dance.
 The red bird can jump.
 The red bird can paint.
+The red bird can sing.
 The red bird can skip.
+The red bird can swim.
 The red bug can dance.
 The red bug can jump.
 The red bug can read.
 The red bug can run.
 The red bug can sing.
+The red bug can swim.
 The red cat can dance.
+The red cat can jump.
 The red cat can run.
 The red cat can skip.
+The red cat can swim.
 The red dog can jump.
+The red dog can read.
 The red dog can sing.
 The red dog can skip.
+The red dog can swim.
+The red duck can dance.
 The red duck can jump.
 The red duck can paint.
+The red duck can sing.
 The red duck can skip.
 The red duck can swim.
 The red fish can dance.
+The red fish can jump.
 The red fish can read.
 The red fish can run.
 The red fish can sing.
 The red fish can swim.
+The red fox can dance.
+The red fox can jump.
+The red fox can paint.
 The red fox can read.
+The red fox can sing.
 The red frog can dance.
+The red frog can paint.
+The red frog can read.
 The red frog can run.
 The red frog can skip.
+The red frog can swim.
+The red hen can dance.
 The red hen can jump.
 The red hen can paint.
+The red hen can run.
 The red hen can sing.
 The red hen can skip.
 The red hen can swim.
+The red pig can dance.
 The red pig can jump.
 The red pig can read.
 The red pig can run.
@@ -5155,6 +5253,7 @@ The wind was blank last night.
 The wind was strong, and the kite flew high.
 The wizard Oru had a magic hat.
 The words under a picture that tell about it are the blank.
+The yellow bird can jump.
 The yellow bird can paint.
 The yellow bird can read.
 The yellow bird can sing.
@@ -5164,8 +5263,11 @@ The yellow bug can dance.
 The yellow bug can jump.
 The yellow bug can paint.
 The yellow bug can read.
+The yellow bug can run.
 The yellow bug can sing.
+The yellow bug can skip.
 The yellow cat can dance.
+The yellow cat can jump.
 The yellow cat can paint.
 The yellow cat can read.
 The yellow cat can run.
@@ -5173,15 +5275,26 @@ The yellow cat can sing.
 The yellow cat can skip.
 The yellow cat can swim.
 The yellow dog can dance.
+The yellow dog can jump.
 The yellow dog can paint.
 The yellow dog can read.
+The yellow dog can sing.
 The yellow duck can dance.
 The yellow duck can jump.
 The yellow duck can paint.
+The yellow duck can read.
+The yellow duck can sing.
+The yellow duck can swim.
+The yellow fish can dance.
 The yellow fish can jump.
+The yellow fish can paint.
+The yellow fish can skip.
+The yellow fish can swim.
 The yellow fox can dance.
 The yellow fox can jump.
+The yellow fox can run.
 The yellow fox can sing.
+The yellow fox can skip.
 The yellow fox can swim.
 The yellow frog can dance.
 The yellow frog can jump.
@@ -5189,14 +5302,18 @@ The yellow frog can paint.
 The yellow frog can read.
 The yellow frog can run.
 The yellow frog can sing.
+The yellow frog can skip.
 The yellow frog can swim.
 The yellow hen can jump.
 The yellow hen can read.
+The yellow hen can run.
 The yellow hen can sing.
+The yellow hen can skip.
 The yellow hen can swim.
 The yellow pig can dance.
 The yellow pig can jump.
 The yellow pig can paint.
+The yellow pig can read.
 The yellow pig can run.
 The yellow pig can sing.
 The yellow pig can swim.
@@ -7405,22 +7522,6 @@ Zoe had 9 cookies.
 Zoe had 9 fish.
 Zoe had 9 frogs.
 Zoe had 9 stars.
-Zoe has $10.
-Zoe has $11.
-Zoe has $12.
-Zoe has $13.
-Zoe has $14.
-Zoe has $15.
-Zoe has $16.
-Zoe has $17.
-Zoe has $18.
-Zoe has $19.
-Zoe has $20.
-Zoe has $5.
-Zoe has $6.
-Zoe has $7.
-Zoe has $8.
-Zoe has $9.
 Zoe has 10 apples.
 Zoe has 10 balloons.
 Zoe has 10 cookies.
@@ -7495,17 +7596,21 @@ Zoe has a brown drum.
 Zoe has a brown hat.
 Zoe has a brown kite.
 Zoe has a green ball.
+Zoe has a green bike.
 Zoe has a green book.
 Zoe has a green cup.
 Zoe has a green drum.
+Zoe has a green hat.
 Zoe has a green kite.
 Zoe has a orange ball.
 Zoe has a orange bike.
+Zoe has a orange book.
 Zoe has a orange box.
 Zoe has a orange cup.
 Zoe has a orange drum.
 Zoe has a orange hat.
 Zoe has a orange kite.
+Zoe has a pink ball.
 Zoe has a pink bike.
 Zoe has a pink book.
 Zoe has a pink box.
@@ -7517,6 +7622,7 @@ Zoe has a purple ball.
 Zoe has a purple bike.
 Zoe has a purple book.
 Zoe has a purple box.
+Zoe has a purple cup.
 Zoe has a purple drum.
 Zoe has a purple hat.
 Zoe has a purple kite.
@@ -7531,32 +7637,11 @@ Zoe has a red kite.
 Zoe has a yellow ball.
 Zoe has a yellow bike.
 Zoe has a yellow book.
+Zoe has a yellow box.
 Zoe has a yellow cup.
 Zoe has a yellow drum.
 Zoe has a yellow hat.
 Zoe has a yellow kite.
-Zoe has saved $1.
-Zoe has saved $10.
-Zoe has saved $11.
-Zoe has saved $12.
-Zoe has saved $13.
-Zoe has saved $14.
-Zoe has saved $15.
-Zoe has saved $16.
-Zoe has saved $17.
-Zoe has saved $18.
-Zoe has saved $2.
-Zoe has saved $3.
-Zoe has saved $4.
-Zoe has saved $5.
-Zoe has saved $6.
-Zoe has saved $7.
-Zoe has saved $8.
-Zoe has saved $9.
-Zoe wants a toy that costs $10.
-Zoe wants a toy that costs $15.
-Zoe wants a toy that costs $20.
-Zoe wants a toy that costs $5.
 Zoe went to the beach.
 Zoe went to the farm.
 Zoe went to the lake.

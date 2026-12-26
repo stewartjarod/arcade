@@ -7,10 +7,27 @@ import clipList from './clipList.json'
  * sentences have one, and fetch a clip when it's time to say it.
  */
 
-/** Break text into sentences, keeping the ending marks ("Yes! Mars!" → ["Yes!", "Mars!"]). */
+/** Break text into sentences, keeping the ending marks ("Yes! Mars!" → ["Yes!", "Mars!"]). The dot in "3.5" isn't an ending. */
 export function sentences(text: string): string[] {
-  const parts = text.replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]*/g) ?? []
+  const parts = text.replace(/\s+/g, ' ').trim().match(/(?:\d\.\d|[^.!?])+[.!?]*/g) ?? []
   return parts.map((p) => p.trim()).filter((p) => /[a-z0-9]/i.test(p))
+}
+
+const PARTS = ['', '', 'half', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']
+
+/** "3/4" → "3 fourths", "1/2" → "1 half". Voices read the line as "slash". */
+function fractionWords(top: string, bottom: string): string {
+  const part = PARTS[Number(bottom)]
+  if (!part) return `${top} over ${bottom}`
+  return `${top} ${top === '1' ? part : part === 'half' ? 'halves' : part + 's'}`
+}
+
+/** "$5" → "5 dollars", "$3.50" → "3 dollars and 50 cents". Voices say "dollar five". */
+function moneyWords(dollars: string, cents = '00'): string {
+  const count = (n: string, name: string) => `${n} ${name}${n === '1' ? '' : 's'}`
+  const c = `${Number(cents)}`
+  if (c === '0') return count(dollars, 'dollar')
+  return dollars === '0' ? count(c, 'cent') : `${count(dollars, 'dollar')} and ${count(c, 'cent')}`
 }
 
 /**
@@ -20,6 +37,10 @@ export function sentences(text: string): string[] {
  */
 export function mathWords(text: string): string {
   return text
+    .replace(/\$(\d+(?:,\d{3})*)(?:\.(\d\d))?(?!\d)/g, (_, dollars, cents) => moneyWords(dollars, cents))
+    .replace(/(?<![\d/])(\d+)\/(\d+)(?![\d/])/g, (_, top, bottom) => fractionWords(top, bottom))
+    .replace(/\b(\d{1,2}):00\b/g, "$1 o'clock") // voices say "three zero zero"
+    .replace(/\b(\d{1,2}):0(\d)\b/g, '$1 oh $2')
     .replace(/__+/g, ' what number ') // only math uses "__" (word blanks are said as "blank")
     // A "?" stands for the missing number only when it sits in a sum ("3 + ? = 7", "8 − 3 = ?") or a list ("10, 20, ?").
     // Elsewhere ("the ? box") it is a picture of the box, so it is left for the sentence around it.
@@ -37,8 +58,8 @@ export function mathWords(text: string): string {
     .replace(/ what( number)?$/, ' what$1?') // still a question. ("what number?", not a bare "what?": voices stretch that into "wahhh")
 }
 
-/** A number inside a sentence: "427", "1,204", "$5", "3:15", "0.5". (Not the 2 in "2nd" or "2-digit".) */
-const NUMBER = /(?<![\w-])\$?\d[\d,]*(?:[.:]\d+)?(?![\w-])/g
+/** A number inside a sentence: "427", "1,204", "3:15", "0.5". (Not the 2 in "2nd" or "2-digit".) */
+const NUMBER = /(?<![\w-])\d[\d,]*(?:[.:]\d+)?(?![\w-])/g
 
 /** Say a big number in two parts, so we don't need a clip for every one: "4,273" → "4 thousand" and "273". */
 function numberPieces(number: string): string[] {
@@ -69,13 +90,13 @@ export function sentencePieces(text: string): string[] {
   }
   addWords(body.slice(from))
   // A number at the end of a question can share the clip of a number that ends a sentence.
-  return parts.map((p, i) => (i < parts.length - 1 ? `${p},` : /^[\d.:$]+$/.test(p) ? `${p}.` : p + end))
+  return parts.map((p, i) => (i < parts.length - 1 ? `${p},` : /^[\d.:]+$/.test(p) ? `${p}.` : p + end))
 }
 
 /** A small, stable number made from text — keeps "Yes!" and "Yes?" from sharing a file. */
 export function shortHash(text: string): string {
   let h = 5381
-  for (const ch of text) h = (h * 33 + ch.charCodeAt(0)) >>> 0
+  for (let i = 0; i < text.length; i++) h = (h * 33 + text.charCodeAt(i)) >>> 0
   return h.toString(36)
 }
 
