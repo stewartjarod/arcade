@@ -64,7 +64,7 @@ export function renderPrompt(p: Prompt, { listen = false, sumSuffix = '' } = {})
 }
 
 /** What to say out loud for a question: its `say` text, or the words with math signs spelled out ("7 plus 5"). */
-export const spokenText = (p: Prompt) => p.say ?? mathWords(p.text)
+export const spokenText = (p: Prompt) => mathWords(p.say ?? p.text)
 
 /** A drawing that's much wider than tall (a picture graph, a ruler) needs more room than a small shape. */
 export const isWideSvg = (svg: string) => {

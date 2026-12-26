@@ -54,7 +54,7 @@ export function learningLines(tries = 1000): string[] {
           add(questions, spokenText(q.prompt))
           if (own?.say) continue // this card says its own words, not an example
           add(cards, sentence(spokenText(q.prompt)))
-          add(cards, `The answer is ${q.answer}.`)
+          add(cards, sentence(`The answer is ${q.answer}`)) // some answers bring their own full stop
         }
         const order = (grade < 3 ? 0 : 10) + (subject.id === 'reading' ? 0 : 1)
         const whole = (lines: Set<string>) => lines.size <= TOO_MANY
