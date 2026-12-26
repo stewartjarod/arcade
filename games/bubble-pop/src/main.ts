@@ -135,9 +135,9 @@ function round(game: Game) {
     const questionBottom = banner.getBoundingClientRect().bottom + 14
     const roomToFall = Math.max(60, window.innerHeight * 0.2)
     const heightFit = Math.min(1, Math.max(0.6, (window.innerHeight - questionBottom - roomToFall) / want.h))
-    const round = longest <= 4
-    const w = want.w * (round ? Math.min(laneFit, heightFit) : laneFit)
-    const h = round ? w : want.h * Math.min(Math.max(laneFit, 0.85), heightFit)
+    const isNumber = longest <= 4
+    const w = want.w * (isNumber ? Math.min(laneFit, heightFit) : laneFit)
+    const h = isNumber ? w : want.h * Math.min(Math.max(laneFit, 0.85), heightFit)
     const font = Math.max(15, want.font * Math.min(Math.max(laneFit, 0.7), heightFit))
 
     // The bubbles start just under the question, and take long enough to fall that there's time to read it.
